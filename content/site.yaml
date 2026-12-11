@@ -63,7 +63,6 @@ research_interests:
   - Computer Graphics / Vision
   - Computation Imaging / Displays
   - Holographic Displays
-  - Differentiable Rendering / Ray Tracing
   - Generative AI
 
 hobbies:
@@ -167,22 +166,19 @@ ja:
     - ""
     - "**ヒューマンウェアイノベーション博士課程プログラム**"
   introduction: |-   # 日本語は行をそのままつなげます（改行は空白になりません）
-    大阪大学 大学院基礎工学研究科の[XRグループ](https://www.xr.sys.es.osaka-u.ac.jp/)に所属する博士後期課程の学生で，
-    [岩井 大輔 教授](https://daisukeiwai.org/)の指導を受けています．
-    同大学の基礎工学部・大学院基礎工学研究科で学士（2023年）・修士（2025年）を取得し，いずれも首席で卒業・修了しました．
-    また，スタンフォード大学 Electrical Engineering Department の
+    大阪大学 大学院基礎工学研究科の[岩井大輔研究室 (XR Group)](https://www.xr.sys.es.osaka-u.ac.jp/)に所属しています．
+    同大学にて 2023 年に学士，2025年に修士を取得しました．
+    2026年4月から半年間，スタンフォード大学 Electrical Engineering Department の
     [Stanford Computational Imaging Lab](https://www.computationalimaging.org/)
-    に訪問学生研究員として滞在し，[Gordon Wetzstein 教授](https://web.stanford.edu/~gordonwz/)の指導を受けました．
-    研究の関心は，プロジェクションマッピング，XR技術，CG / CV，コンピュテーショナルイメージング，ホログラフィックディスプレイなどです．
-    ハードウェアとソフトウェアを一体で設計し，システム全体として最適化することを研究の信条としています．
+    に訪問学生研究員として滞在していました．
+    プロジェクションマッピングをはじめ，XRインタラクション，CG / CV，コンピュテーショナルイメージング，ホログラフィックディスプレイ等の分野にわたって，ハードとソフトの協調によるシステムレベルでの最適化を追求する研究を行っています．
   research_interests:
     - プロジェクションマッピング
     - XR技術
-    - コンピュータグラフィックス / ビジョン
-    - コンピュテーショナルイメージング / ディスプレイ
+    - Computer Graphics / Vision
+    - コンピュテーショナルイメージング
     - ホログラフィックディスプレイ
-    - 微分可能レンダリング / レイトレーシング
-    - 生成AI
+    - Generative AI
   hobbies:
     - "ジャズサックス・ピアノ"
     - "野球観戦"
