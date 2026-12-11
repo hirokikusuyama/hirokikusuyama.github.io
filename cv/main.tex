@@ -1,0 +1,258 @@
+\documentclass[10pt, letterpaper]{article}
+
+% Packages:
+\usepackage[
+    ignoreheadfoot, % set margins without considering header and footer
+    top=2 cm, % seperation between body and page edge from the top
+    bottom=2 cm, % seperation between body and page edge from the bottom
+    left=2 cm, % seperation between body and page edge from the left
+    right=2 cm, % seperation between body and page edge from the right
+    footskip=1.0 cm, % seperation between body and footer
+    % showframe % for debugging 
+]{geometry} % for adjusting page geometry
+\usepackage{titlesec} % for customizing section titles
+\usepackage{tabularx} % for making tables with fixed width columns
+\usepackage{array} % tabularx requires this
+\usepackage[dvipsnames]{xcolor} % for coloring text
+\definecolor{primaryColor}{RGB}{0, 79, 144} % define primary color
+\usepackage{enumitem} % for customizing lists
+\usepackage{fontawesome5} % for using icons
+\usepackage{amsmath} % for math
+\usepackage[
+    pdftitle={Hiroki Kusuyama's CV},
+    pdfauthor={Hiroki Kusuyama},
+    pdfcreator={LaTeX with RenderCV},
+    colorlinks=true,
+    urlcolor=primaryColor
+]{hyperref} % for links, metadata and bookmarks
+\usepackage[pscoord]{eso-pic} % for floating text on the page
+\usepackage{calc} % for calculating lengths
+\usepackage{bookmark} % for bookmarks
+\usepackage{lastpage} % for getting the total number of pages
+\usepackage{changepage} % for one column entries (adjustwidth environment)
+\usepackage{paracol} % for two and three column entries
+\usepackage{ifthen} % for conditional statements
+\usepackage{needspace} % for avoiding page brake right after the section title
+\usepackage{iftex} % check if engine is pdflatex, xetex or luatex
+\usepackage{ulem}
+\usepackage{academicons}
+
+% Ensure that generate pdf is machine readable/ATS parsable:
+\ifPDFTeX
+    \input{glyphtounicode}
+    \pdfgentounicode=1
+    % \usepackage[T1]{fontenc} % this breaks sb2nov
+    \usepackage[utf8]{inputenc}
+    \usepackage{lmodern}
+\fi
+
+
+
+% Some settings:
+\AtBeginEnvironment{adjustwidth}{\partopsep0pt} % remove space before adjustwidth environment
+\pagestyle{empty} % no header or footer
+\setcounter{secnumdepth}{0} % no section numbering
+\setlength{\parindent}{0pt} % no indentation
+\setlength{\topskip}{0pt} % no top skip
+\setlength{\columnsep}{0cm} % set column seperation
+\makeatletter
+\let\ps@customFooterStyle\ps@plain % Copy the plain style to customFooterStyle
+\patchcmd{\ps@customFooterStyle}{\thepage}{
+    \color{gray}\textit{\small Hiroki Kusuyama - Page \thepage{} of \pageref*{LastPage}}
+}{}{} % replace number by desired string
+\makeatother
+\pagestyle{customFooterStyle}
+
+\titleformat{\section}{\needspace{4\baselineskip}\bfseries\large}{}{0pt}{}[\vspace{1pt}\titlerule]
+
+\titlespacing{\section}{
+    % left space:
+    -1pt
+}{
+    % top space:
+    0.3 cm
+}{
+    % bottom space:
+    0.2 cm
+} % section title spacing
+
+\renewcommand\labelitemi{$\circ$} % custom bullet points
+\newenvironment{highlights}{
+    \begin{itemize}[
+        topsep=0.10 cm,
+        parsep=0.10 cm,
+        partopsep=0pt,
+        itemsep=0pt,
+        leftmargin=0.4 cm + 10pt
+    ]
+}{
+    \end{itemize}
+} % new environment for highlights
+
+\newenvironment{highlightsforbulletentries}{
+    \begin{itemize}[
+        topsep=0.10 cm,
+        parsep=0.10 cm,
+        partopsep=0pt,
+        itemsep=0pt,
+        leftmargin=10pt
+    ]
+}{
+    \end{itemize}
+} % new environment for highlights for bullet entries
+
+\newenvironment{onecolentry}{
+    \begin{adjustwidth}{
+        0.2 cm + 0.00001 cm
+    }{
+        0.2 cm + 0.00001 cm
+    }
+}{
+    \end{adjustwidth}
+} % new environment for one column entries
+
+\newenvironment{twocolentry}[2][]{
+    \onecolentry
+    \def\secondColumn{#2}
+    \setcolumnwidth{\fill, 4.5 cm}
+    \begin{paracol}{2}
+}{
+    \switchcolumn \raggedleft \secondColumn
+    \end{paracol}
+    \endonecolentry
+} % new environment for two column entries
+
+\newenvironment{header}{
+    \setlength{\topsep}{0pt}\par\kern\topsep\centering\linespread{1.5}
+}{
+    \par\kern\topsep
+} % new environment for the header
+
+\newcommand{\placelastupdatedtext}{% \placetextbox{<horizontal pos>}{<vertical pos>}{<stuff>}
+  \AddToShipoutPictureFG*{% Add <stuff> to current page foreground
+    \put(
+        \LenToUnit{\paperwidth-2 cm-0.2 cm+0.05cm},
+        \LenToUnit{\paperheight-1.0 cm}
+    ){\vtop{{\null}\makebox[0pt][c]{
+        \small\color{gray}\textit{Last updated in \CVLastUpdated}\hspace{\widthof{Last updated in September 2025}}
+    }}}%
+  }%
+}%
+
+% 最終更新の年月（scripts/build_cv.py が生成。--updated で指定可）
+\input{generated/meta.tex}
+
+% save the original href command in a new command:
+\let\hrefWithoutArrow\href
+
+% new command for external links:
+\renewcommand{\href}[2]{\hrefWithoutArrow{#1}{\ifthenelse{\equal{#2}{}}{ }{#2 }\raisebox{.15ex}{\footnotesize \faExternalLink*}}}
+
+% command for google scholar icon (this icon is not supported in <= fontawesome5)
+\newcommand{\scholarhref}[2]{%
+  \hrefWithoutArrow{#1}{%
+    \aiGoogleScholar\ #2%
+  }%
+}
+
+\begin{document}
+    \newcommand{\AND}{\unskip
+        \cleaders\copy\ANDbox\hskip\wd\ANDbox
+        \ignorespaces
+    }
+    \newsavebox\ANDbox
+    \sbox\ANDbox{}
+
+    \placelastupdatedtext
+    \begin{header}
+        \textbf{\fontsize{24 pt}{24 pt}\selectfont Hiroki Kusuyama}
+
+        \vspace{0.3 cm}
+
+        \normalsize
+        \mbox{{\color{black}\footnotesize\faMapMarker*}\hspace*{0.13cm} 1-3-D555, Machikaneyama, Toyonaka, Osaka, Japan}%
+        \kern 0.25 cm%
+        \AND%
+        \kern 0.25 cm%
+        \mbox{\hrefWithoutArrow{mailto:youremail@yourdomain.com}{\color{black}{\footnotesize\faEnvelope[regular]}\hspace*{0.13cm}kusuyama.hiroki.7qy[at]ecs.osaka-u.ac.jp}}%
+        \kern 0.25 cm%
+        \AND%
+        \kern 0.25 cm%
+        \mbox{\hrefWithoutArrow{https://hirokikusuyama.studio.site/1}{\color{black}{\footnotesize\faLink}\hspace*{0.13cm} Personal website}}%
+        \kern 0.25 cm%
+        \AND%
+        \kern 0.25 cm%
+        \mbox{\hrefWithoutArrow{https://scholar.google.co.jp/citations?user=KSb9hQcAAAAJ&hl=en}{\color{black}{\footnotesize\faGraduationCap}\hspace*{0.13cm} Google Scholar}}%
+        \kern 0.25 cm%
+        \AND%
+        \kern 0.25 cm%
+        \mbox{\hrefWithoutArrow{https://linkedin.com/in/hiroki-kusuyama-30ba6630a}{\color{black}{\footnotesize\faLinkedinIn}\hspace*{0.13cm} LinkedIn}}%
+        \kern 0.25 cm%
+        \AND%
+        \kern 0.25 cm%
+        \mbox{\hrefWithoutArrow{https://github.com/sakpiroty}{\color{black}{\footnotesize\faGithub}\hspace*{0.13cm} Github}}%
+    \end{header}
+
+    \vspace{0.3 cm - 0.3 cm}
+
+    \section{STATEMENT}
+    My primary research interest is at the intersection of human-centered visual systems, spatial computing, and computational optics. 
+    Building on my background in cognitive science and human factors, I aim to invent optical systems that do not merely present information, but quietly transform how people perceive, act, and live in everyday environments.
+    
+    \vspace{0.10 cm}
+    
+    My research philosophy is to design hardware, optics, physical light transport, software algorithms, and user experiences as a single integrated system. 
+    I am especially interested in seamless XR technologies that become part of daily life not by being visually spectacular, but by being unobtrusive, robust, and fundamentally useful. 
+    I believe that the visual systems that support human life over the course of decades are often those that look simple on the surface, while carrying deep innovations in optical design, computational modeling, and human-centered implementation.
+
+    \vspace{0.20 cm}
+
+    \textbf{keywords}: projection mapping, computational imaging, holographic displays, augmented reality
+    
+    % ===== ここから下の5つの節は content/*.yaml から自動生成（scripts/build_cv.py） =====
+    % 節の見出しはここで編集できます。項目は content/ の YAML を編集してください。
+    \section{Education}
+    \input{generated/education.tex}
+
+    \section{Working Experience}
+    \input{generated/experience.tex}
+
+    \section{Publications}
+    \input{generated/publications.tex}
+
+    \section{Awards}
+    \input{generated/awards.tex}
+
+    \section{Grants, Scholarships and Fellowships}
+    \input{generated/grants.tex}
+    % ===== 自動生成ここまで =====
+
+    \section{Certifications}
+        \Needspace{5\baselineskip}
+        \begin{twocolentry}{
+        \textit{Dec. 2019}
+        }
+        Driver's License in Japan
+        \end{twocolentry}
+        
+
+        \vspace{0.2cm}
+
+        \Needspace{5\baselineskip}
+        \begin{twocolentry}{
+        \textit{Apr. 2022}
+        }
+        TOEIC Listening \& Reading Test Score 785
+        \end{twocolentry}
+        
+
+    \section{Skills \& Experiences}
+        \begin{onecolentry}
+            \begin{highlights}
+                \item Research experience in simulation and optimization frameworks using differentiable ray tracing, wave optics simulation, and image processing (mainly with Python and C++)
+                \item  Research experience on implementing hardware imaging and display devices, including coaxial optical (Pro-Cam) setup and holographic projection system.
+                \item Experience developing basic image generative models.
+                \item Experience writing and presenting in top international journals and conferences.
+            \end{highlights}
+        \end{onecolentry}
+\end{document}

@@ -1,0 +1,27 @@
+# 旧HP素材フォルダ（元ファイル。公開に使う素材は assets/ に取り出し済み）
+/data/
+
+# 生成物・作業用
+/_site/
+/cv/build/
+/.work/
+/.venv/
+/.admin-backup/
+__pycache__/
+*.pyc
+
+# 比較用の画面（現行サイトの撮影画像を含むため公開しない）
+/review/current/
+/review/prototype/
+/review/compare/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Claude のチャットで送られたファイル（アプリが保存）
+/Claude outputs/
+
+# 手元だけに置くもの（公開リポジトリに入れない）
+/CLAUDE_WEBSITE_BRIEF.md
+/review/

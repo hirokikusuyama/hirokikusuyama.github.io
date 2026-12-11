@@ -1,0 +1,8 @@
+# HP のビルドに必要（Python 3.10 以上）
+PyYAML>=6.0
+Jinja2>=3.0
+MarkupSafe>=2.1
+Pillow>=10.0        # 画像の変換（scripts/prepare_images.py）・比較画像の作成
+fonttools>=4.40     # 日本語フォント（Zen Maru Gothic）を使う文字だけに絞る
+brotli>=1.0         # 上のフォントを woff2 で保存するため
+ruamel.yaml>=0.17   # 管理画面（scripts/admin.py）で YAML をコメントごと書き戻すため

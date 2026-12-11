@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% from "icons.html" import icon %}
+{% from "partials.html" import img %}
+{% block bodyclass %} theme-dark{% endblock %}
+{% block content %}
+<h1 class="page-title">{{ ui.projects }}</h1>
+{% for p in projects %}
+<article class="project" id="{{ p.id }}">
+  <div class="project-head">
+    <h2 class="project-title">{{ p.title }}</h2>
+    {% for l in p.links %}
+    <a class="project-link project-link-{{ l.type }}" href="{{ l.url }}" target="_blank" rel="noopener"
+       aria-label="{{ {'paper': 'Paper', 'github': 'GitHub', 'youtube': 'YouTube'}[l.type] }}: {{ p.title }}">{{ icon(l.type) }}</a>
+    {% endfor %}
+  </div>
+  <div class="project-meta">
+    <p class="project-authors">{{ p.authors }}</p>
+    <p class="project-venue"><em>{{ p.venue }}</em></p>
+  </div>
+  {{ img(p.image, "project-img", p.title ~ ui.figure_suffix) }}
+  <p class="project-desc">{{ p.description }}</p>
+</article>
+{% endfor %}
+{% endblock %}

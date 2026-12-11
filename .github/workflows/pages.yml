@@ -1,0 +1,71 @@
+# 公開ブランチ（main）の更新時に、データ検証 → CV 生成 → HP 生成 → 検証 を行い、
+# すべて成功した場合だけ GitHub Pages にデプロイします。
+# 有効にするには リポジトリの Settings → Pages → Source を「GitHub Actions」にしてください。
+name: Build and deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install
+        run: pip install -r requirements.txt
+
+      - name: Validate data
+        run: python scripts/validate.py
+
+      # 通常版 CV：cv/main.tex（pdfLaTeX）に content/ から生成した節を入れて PDF 化
+      - name: Install TeX Live
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends latexmk texlive-latex-base texlive-latex-recommended \
+            texlive-latex-extra texlive-plain-generic texlive-fonts-recommended texlive-fonts-extra lmodern
+
+      - name: Build CV
+        run: python scripts/build_cv.py
+
+      - name: Configure Pages
+        id: pages
+        uses: actions/configure-pages@v5
+
+      # ユーザーサイト（https://<user>.github.io/）なら基点は /、
+      # プロジェクトサイト（https://<user>.github.io/<repo>/）なら /<repo>/ が自動で入ります
+      - name: Build site
+        run: python scripts/build_site.py --base-url "${{ steps.pages.outputs.base_path }}/" --cv cv/build/cv.pdf
+
+      - name: Validate site
+        run: python scripts/validate.py --site _site --base-url "${{ steps.pages.outputs.base_path }}/"
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

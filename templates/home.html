@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+{% from "icons.html" import icon %}
+{% from "partials.html" import img, photo_box, identity, news_row, publications, education %}
+{% block content %}
+<section class="hero" aria-label="{{ ui.profile }}">
+  <div class="hero-row">
+    {{ photo_box(home_photo, "hero-photo", ui) }}
+    {{ identity(site, site.home_affiliations, ui) }}
+  </div>
+  <div class="intro">
+    <h2 class="intro-title">{{ ui.introduction }}</h2>
+    <p class="intro-text">{{ site.introduction | inline }}</p>
+  </div>
+</section>
+
+<section class="sec sec-news" aria-labelledby="news-h">
+  <h2 class="sec-title" id="news-h">{{ ui.news }}</h2>
+  <ul class="news-list">
+    {% for n in news_first %}{{ news_row(n) }}{% endfor %}
+  </ul>
+  {% if news_more %}
+  <div class="news-more">
+    <button class="news-more-btn" type="button" aria-expanded="false" aria-controls="news-more-list">
+      <span>{{ ui.view_more }}</span>{{ icon("keyboard_arrow_down", "more-ic") }}
+    </button>
+    <div class="news-more-wrap" id="news-more-list" hidden>
+      <ul class="news-list">
+        {% for n in news_more %}{{ news_row(n) }}{% endfor %}
+      </ul>
+    </div>
+  </div>
+  {% endif %}
+</section>
+
+<section class="sec sec-projects" aria-labelledby="projects-h">
+  <h2 class="sec-title" id="projects-h">{{ ui.projects }}</h2>
+  <div class="carousel" data-interval="3000" aria-roledescription="carousel" aria-label="{{ ui.projects }}">
+    <div class="carousel-viewport">
+      <ul class="carousel-track">
+        {% for p in carousel %}
+        <li class="slide" aria-roledescription="slide" aria-label="{{ loop.index }} / {{ carousel | length }}">
+          <div class="slide-img">{{ img(p.carousel.image, "", p.carousel.title, "eager") }}</div>
+          <p class="slide-title">{{ p.carousel.title }}</p>
+          <p class="slide-venue">{{ p.carousel.venue }}</p>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+    <div class="carousel-controls">
+      <button type="button" class="c-btn c-prev" aria-label="{{ ui.prev_project }}">{{ icon("keyboard_arrow_left") }}</button>
+      <button type="button" class="c-btn c-toggle" aria-label="{{ ui.pause_slides }}" data-label-play="{{ ui.play_slides }}" data-label-pause="{{ ui.pause_slides }}" aria-pressed="false">{{ icon("pause", "ic-pause") }}{{ icon("play_arrow", "ic-play") }}</button>
+      <button type="button" class="c-btn c-next" aria-label="{{ ui.next_project }}">{{ icon("keyboard_arrow_right") }}</button>
+    </div>
+  </div>
+  <a class="more-details" href="{{ root }}3/"><span>{{ ui.more_details }}</span>{{ icon("chevron_right", "chev-ic") }}</a>
+</section>
+
+{{ publications(pub_sections, ui) }}
+
+<section class="sec sec-awards" aria-labelledby="awards-h">
+  <div class="sec-inner narrow">
+    <h2 class="sec-title" id="awards-h">{{ ui.awards }}</h2>
+    {% for a in awards %}
+    <div class="award" id="{{ a.id }}">
+      <h3 class="award-title">{{ a.heading }}</h3>
+      <p class="award-body">{{ a.body }}</p>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="sec sec-grants" aria-labelledby="grants-h">
+  <div class="sec-inner narrow">
+    <h2 class="sec-title" id="grants-h">{{ ui.grants }}</h2>
+    {% for g in grants %}
+    <div class="grant" id="{{ g.id }}">
+      <h3 class="grant-title">{{ g.name }}</h3>
+      {% for l in g.lines %}
+      <p class="grant-line">{% if l.url %}<a href="{{ l.url }}" target="_blank" rel="noopener">{{ l.text }}</a>{% else %}{{ l.text }}{% endif %}</p>
+      {% endfor %}
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="sec sec-service" aria-labelledby="review-h">
+  <div class="sec-inner">
+    <h2 class="sec-title" id="review-h">{{ ui.service_review }}</h2>
+    <ul class="service-list">{% for s in site.academic_service_review %}<li>{{ s }}</li>{% endfor %}</ul>
+  </div>
+</section>
+
+<section class="sec sec-service" aria-labelledby="volunteer-h">
+  <div class="sec-inner">
+    <h2 class="sec-title" id="volunteer-h">{{ ui.service_volunteer }}</h2>
+    <ul class="service-list">{% for s in site.academic_service_volunteer %}<li>{{ s }}</li>{% endfor %}</ul>
+  </div>
+</section>
+
+{{ education(experience, ui) }}
+{% endblock %}

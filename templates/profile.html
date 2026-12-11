@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% from "partials.html" import img, photo_box, identity, education %}
+{% block content %}
+<section class="profile-hero" aria-label="{{ ui.profile }}">
+  {{ photo_box(profile_photo, "profile-photo", ui) }}
+  {{ identity(site, site.profile_affiliations, ui) }}
+</section>
+<div class="profile-bar" aria-hidden="true"></div>
+
+{{ education(experience, ui) }}
+
+<section class="sec sec-list" aria-labelledby="ri-h">
+  <div class="sec-inner">
+    <h2 class="sec-title" id="ri-h">{{ ui.research_interest }}</h2>
+    <ul class="plain-list">{% for r in site.research_interests %}<li>{{ r }}</li>{% endfor %}</ul>
+  </div>
+</section>
+
+<section class="sec sec-list" aria-labelledby="hobbies-h">
+  <div class="sec-inner">
+    <h2 class="sec-title" id="hobbies-h">{{ ui.hobbies }}</h2>
+    <ul class="plain-list">{% for h in site.hobbies %}<li>{{ h }}</li>{% endfor %}</ul>
+  </div>
+</section>
+
+<section class="sec-photos" aria-labelledby="photos-h">
+  <h2 class="sec-title" id="photos-h">{{ ui.photos }}</h2>
+  <div class="photos-frame">{{ img(photos, "photos-img", ui.photos_alt) }}</div>
+</section>
+{% endblock %}

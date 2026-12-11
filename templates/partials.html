@@ -1,0 +1,69 @@
+{% from "icons.html" import icon %}
+
+{% macro img(i, cls="", alt="", loading="lazy") -%}
+{%- if i.exists -%}
+<img class="{{ cls }}{% if i.border %} has-border{% endif %}" src="{{ i.url }}" width="{{ i.w }}" height="{{ i.h }}" alt="{{ alt or i.alt }}" loading="{{ loading }}" decoding="async">
+{%- else -%}
+<div class="img-placeholder {{ cls }}" style="aspect-ratio: {{ i.w }} / {{ i.h }}" role="img" aria-label="{{ alt or i.alt }}"><span>画像未提供<br>{{ i.path }}</span></div>
+{%- endif -%}
+{%- endmacro %}
+
+{% macro photo_box(i, cls, ui) -%}
+<div class="{{ cls }}">
+  {%- if i.exists -%}<img src="{{ i.url }}" alt="{{ ui.photo_alt }}" width="{{ i.w }}" height="{{ i.h }}">
+  {%- else -%}<div class="img-placeholder"><span>画像未提供<br>{{ i.path }}</span></div>{%- endif -%}
+</div>
+{%- endmacro %}
+
+{% macro identity(site, lines, ui) %}
+<div class="identity">
+  <div class="identity-name">
+    <h1 class="person-name">{{ site.name_display }}</h1>
+    <ul class="social">
+      {% for s in site.social %}
+      <li><a href="{{ s.url }}" target="_blank" rel="noopener" aria-label="{{ s.label }}" title="{{ s.label }}">{{ icon(s.type, "social-ic social-" ~ s.type) }}</a></li>
+      {% endfor %}
+    </ul>
+  </div>
+  <p class="email" aria-label="{{ ui.email }}">{{ icon("mail_outline", "mail-ic") }}<span>{{ site.email_display }}</span></p>
+  <div class="affil">
+    {% for l in lines %}<p>{% if l %}{{ l | inline }}{% else %}&nbsp;{% endif %}</p>
+    {% endfor %}
+  </div>
+</div>
+{% endmacro %}
+
+{% macro news_row(n) %}
+<li class="news-row"><span class="news-date">{{ n.date }}</span><span class="news-text">{{ n.html }}</span></li>
+{% endmacro %}
+
+{% macro publications(sections, ui, heading_level="h2") %}
+<section class="sec sec-pubs" aria-labelledby="pubs-h">
+  <div class="sec-inner narrow">
+    <{{ heading_level }} class="sec-title" id="pubs-h">{{ ui.publications }}</{{ heading_level }}>
+    {% for s in sections %}
+    <div class="pub-group" id="pub-{{ s.kind }}">
+      <h3 class="pub-group-title">{{ s.label }}</h3>
+      <ol class="pub-list">
+        {% for p in s["items"] %}
+        <li id="{{ p.id }}"><p class="pub-num" aria-hidden="true">{{ loop.index }}.</p><p class="pub-text">{{ p.html }}</p></li>
+        {% endfor %}
+      </ol>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endmacro %}
+
+{% macro education(rows, ui) %}
+<section class="sec sec-edu" aria-labelledby="edu-h">
+  <h2 class="sec-title" id="edu-h">{{ ui.education }}</h2>
+  <table class="edu-table">
+    <tbody>
+    {% for r in rows %}
+      <tr><td class="edu-period">{{ r.period }}</td><td class="edu-label">{{ r.label }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endmacro %}

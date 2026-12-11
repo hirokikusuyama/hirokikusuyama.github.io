@@ -1,0 +1,149 @@
+# 受賞（新しい順。HP・CVともこの順で表示）
+#
+#   id       : 安定した一意の名前
+#   title    : HP の見出し（見出しの後ろに (Month, Year) が自動で付きます）
+#   date     : 年-月
+#   paper    : 受賞対象の業績 id（publications.yaml）
+#   hp_body  : HP の見出し下の1行。省略すると paper から
+#              著者, "題名", 発表先, 年. を自動生成します
+#   ja       : 日本語版（/ja/）での title / hp_body（省略すると英語のまま）
+#   cv       : CV 側の項目（title/authors/org/description/date の上書き）。false で CV に出さない
+#              description を省略し paper がある場合は
+#              Awarded for the exceptional research paper titled “題名”. を生成します
+
+# CV での並び順（省略時は items の順）
+cv_order:
+  - ieee-kansai-2026
+  - ieeevr2026-honorable
+  - miru2025-interactive
+  - innovative-edu-2025
+  - es-outstanding-2025
+  - taf-2025
+  - sa2024-best-demo
+  - ieeevr2024-best-paper
+  - sci2023-student
+  - kusumoto-2023
+  - rsj-2023
+
+items:
+  - id: ieeevr2026-honorable
+    title: IEEE VR 2026 Honorable Mentions for Best Papers
+    date: 2026-03
+    paper: fujimura2026-tvcg
+    hp_body: 'Kotaro Fujimura, Hiroki Kusuyama, Masaki Takeuchi, and Daisuke Iwai, “High-Contrast Projection Mapping under Light Field Illumination with LED Display and Aperiodic Lens Array,” IEEE Conference on Virtual Reality and 3D User Interfaces (IEEE VR), 2026.'
+    cv:
+      org: IEEE VR 2026
+
+  - id: ieee-kansai-2026
+    title: IEEE Kansai Section Student Research Encouragement Award
+    date: 2026-03
+    paper: kusuyama2024-tvcg
+    hp_body: 'Hiroki Kusuyama, Yuta Kageyama, Daisuke Iwai, and Kosuke Sato, “A Multi-aperture Coaxial Projector Balancing Shadow Suppression and Deblurring.”'
+    ja:
+      title: "IEEE関西支部 学生研究奨励賞"
+    cv:
+      title: The 22nd IEEE Kansai Section Student Research Encouragement Award
+      org: IEEE Kansai Section
+
+  - id: miru2025-interactive
+    title: MIRU Interactive Presentation Award
+    date: 2025-08
+    paper: kusuyama2025-miru
+    hp_body: 'Hiroki Kusuyama, Tomoya Nakamura, and Daisuke Iwai, “Coded Aperture Deblurring for Shadowless Projector using Large Fresnel Lens,” 28th Meeting on Image Recognition and Understanding (MIRU2025), 2025.'
+    ja:
+      title: "MIRUインタラクティブ発表賞"
+      hp_body: "楠山弘基, 中村友哉, 岩井大輔, “大型フレネルレンズを用いた影なしプロジェクタの開口符号化による投影ボケ補償”, 画像の認識・理解シンポジウム (MIRU2025), 2025."
+    cv:
+      org: MIRU 2025
+      description: Awarded for the poster presentation of the research titled “Coded Aperture Deblurring for Shadowless Projector using Large Fresnel Lens”.
+
+  - id: innovative-edu-2025
+    title: Innovative Educational Research Activity Award
+    date: 2025-06
+    hp_body: Hiroki Kusuyama, The University of Osaka
+    ja:
+      title: "独創的教育研究活動賞"
+      hp_body: "楠山弘基, 大阪大学"
+    cv:
+      authors: [Hiroki Kusuyama]
+      org: The University of Osaka
+      description: Awarded for planning and conducting the innovative interdisciplinary research.
+
+  - id: es-outstanding-2025
+    title: Graduate School of Engineering Science Outstanding Student Award
+    date: 2025-03
+    hp_body: Hiroki Kusuyama, The University of Osaka
+    ja:
+      title: "大阪大学大学院基礎工学研究科賞"
+      hp_body: "楠山弘基, 大阪大学"
+    cv:
+      authors: [Hiroki Kusuyama]
+      org: The University of Osaka
+      description: Awarded for outstanding activities including research and academic achievements in the master’s course.
+
+  - id: taf-2025
+    title: Encouragement Award, The 40th Telecommunications Advancement Foundation Award
+    date: 2025-03
+    paper: takeuchi2024-tvcg
+    hp_body: 'Masaki Takeuchi, Hiroki Kusuyama, Daisuke Iwai, and Kosuke Sato, “Projection Mapping under Environmental Lighting by Replacing Room Lights with Heterogeneous Projectors,” The Telecommunications Advancement Foundation, 2025.'
+    ja:
+      title: "第40回電気通信普及財団賞 テレコムシステム技術賞 奨励賞"
+      hp_body: "Masaki Takeuchi, Hiroki Kusuyama, Daisuke Iwai, and Kosuke Sato, “Projection Mapping under Environmental Lighting by Replacing Room Lights with Heterogeneous Projectors,” 公益財団法人 電気通信普及財団, 2025."
+    cv:
+      title: The 40th Telecommunications Advancement Foundation Award (Telecom System Technology Award, Encouragement Award)
+      org: The Telecommunications Advancement Foundation
+
+  - id: sa2024-best-demo
+    title: Best Student Demo in Show Award
+    date: 2024-12
+    paper: erel2024-sa-etech
+    hp_body: 'Yotam Erel, Or Kozlovsky-Mordenfeld, Hiroki Kusuyama, Kohei Miura, Daisuke Iwai, Kosuke Sato, and Amit H. Bermano, “Casper DPM: Cascaded Perceptual Dynamic Projection Mapping onto Hands,” ACM SIGGRAPH Conference and Exhibition on Computer Graphics and Interactive Techniques in Asia (SIGGRAPH Asia) Emerging Technologies, 2024.'
+    cv:
+      org: SIGGRAPH Asia 2024 Emerging Technologies
+      description: "Awarded for the student’s demonstration of the research titled “Casper DPM: Cascaded Perceptual Dynamic Projection Mapping onto Hands”."
+
+  - id: ieeevr2024-best-paper
+    title: IEEE VR 2024 Best Paper Award
+    date: 2024-03
+    paper: takeuchi2024-tvcg
+    hp_body: 'Masaki Takeuchi, Hiroki Kusuyama, Daisuke Iwai, and Kosuke Sato, “Projection Mapping under Environmental Lighting by Replacing Room Lights with Heterogeneous Projectors,” IEEE Conference on Virtual Reality and 3D User Interfaces (IEEE VR), 2024.'
+    cv:
+      title: IEEE VR 2024 Best Paper Award (1% of Total Submission)
+      org: IEEE VR 2024
+
+  - id: sci2023-student
+    title: SCI Student Presentation Award
+    date: 2023-05
+    paper: kusuyama2023-sci
+    hp_body: Hiroki Kusuyama, The Institute of Systems, Control and Information Engineers
+    ja:
+      title: "SCI学生発表賞"
+      hp_body: "楠山弘基, 一般社団法人 システム制御情報学会"
+    cv:
+      org: ISCIE   # 学会の略称（SCI'23 は研究発表講演会を指すため使わない）
+      description: Awarded for the student’s presentation of the research titled “Shadow Suppression by Large-aperture Coaxial Dual Projection System”.
+
+  - id: kusumoto-2023
+    title: KUSUMOTO Award, Graduation with honors
+    date: 2023-03
+    hp_body: Hiroki Kusuyama, The University of Osaka
+    ja:
+      title: "楠本賞（首席卒業）"
+      hp_body: "楠山弘基, 大阪大学"
+    cv:
+      title: KUSUMOTO Award
+      authors: [Hiroki Kusuyama]
+      org: The University of Osaka
+      description: Awarded for outstanding activities including academic achievement and research in the bachelor’s course.
+
+  - id: rsj-2023
+    title: RSJ Excellent Student Award
+    date: 2023-03
+    hp_body: Hiroki Kusuyama, The Robotics Society of Japan
+    ja:
+      title: "日本ロボット学会 優秀学生賞"
+      hp_body: "楠山弘基, 日本ロボット学会"
+    cv:
+      authors: [Hiroki Kusuyama]
+      org: The Robotics Society of Japan
+      description: Awarded for outstanding academic achievement in the bachelor’s course.

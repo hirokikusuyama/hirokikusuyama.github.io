@@ -1,0 +1,127 @@
+# 助成・奨学金・フェローシップ（HP の Scholarships, Fellowships, Grants と CV の Grants...）
+#
+#   name     : 見出し
+#   org      : HP の機関名（CV で違う表記にする場合は cv.org）
+#   start/end: 年-月。end: present で「Present」。end 省略で単月
+#   projects : 課題（title / number / url / role / start / end）
+#              課題に期間がある場合は「"題名", 機関, (役割, 期間)」の1行で表示
+#   ja       : 日本語版（/ja/）での name / org / projects（projects は同じ順に title や role を書く）
+#   cv       : CV 側の上書き（name / org / amount / title）。false で CV に出さない
+
+# CV での並び順（省略時は items の順）
+cv_order:
+  - jst-actx
+  - jsps-dc1
+  - yazaki-2026
+  - spie-2026-support
+  - innovative-edu-grant
+  - yoshimura
+  - humanware
+
+items:
+  - id: jst-actx
+    name: JST ACT-X Individual Researcher
+    org: Japan Science and Technology Agency
+    start: 2025-10
+    end: present
+    projects:
+      - title: Pro×Cam×AI Collaboration for High-Speed Dynamic Projection Mapping towards Perceptual Realism
+        number: JPMJAX25CB
+        url: https://www.jst.go.jp/kisoken/act-x/project/111F007/111F007_2025.html
+    ja:
+      name: "JST ACT-X 研究者"
+      org: "国立研究開発法人 科学技術振興機構"
+      projects:
+        - {title: "プロ×カム×AI協調による実物と見紛う動的高速投影"}
+    cv:
+      title: Pro × Cam × AI Collaboration for High-Speed Dynamic Projection Mapping towards Perceptual Realism
+      amount: 1.5 M JPY / year
+
+  - id: jsps-dc1
+    name: JSPS Research Fellow (DC1)
+    org: Japan Society for Promotion of Science
+    start: 2025-04
+    end: present
+    projects:
+      - title: Spatial Computing for Living Room by Simultaneous Control of Multiple projectors integrated with different apertures
+        number: 25KJ1699
+        url: https://kaken.nii.ac.jp/grant/KAKENHI-PROJECT-25KJ1699/
+    ja:
+      name: "日本学術振興会 特別研究員 (DC1)"
+      org: "独立行政法人 日本学術振興会"
+      projects:
+        - {title: "異開口一体型プロジェクタの複数同時制御による室内空間コンピューティング"}
+    cv:
+      org: Japan Society for the Promotion of Science
+      title: Spatial Computing for Living Room by Simultaneous Control of Multiple Projectors Integrated with Different Apertures
+      amount: 2.4M (for living) + 0.8M (for research) JPY / year
+
+  - id: innovative-edu-grant
+    name: Innovative Educational Research Activity Grant for Doctoral Leading Program
+    org: The University of Osaka
+    projects:
+      - title: Unobtrusive Behavioral Guidance in Real-world Environments using Subliminal Saliency Modulation
+        role: principle investigator
+        start: 2025-05
+        end: 2026-03
+        cv: {title: Unobtrusive Behavioral Guidance in Real-World Environments using Subliminal Saliency Modulation, amount: 0.8M JPY / year}
+      - title: Walking Guidance in Real Environment by Blur Modulation using AR Device
+        role: co-investigator
+        start: 2026-05
+        end: 2027-03
+        cv: {amount: 0.57M JPY / year}
+    ja:
+      name: "博士課程教育リーディングプログラム 独創的な教育研究活動経費"
+      org: "大阪大学"
+      projects:
+        - {role: "研究代表者"}
+        - {role: "共同研究者"}
+
+  - id: yazaki-2026
+    name: International Exchange Support - Research Presentation (Midterm)
+    org: Yazaki Memorial Foundation for Promotion of Science and Technology (矢崎科学技術振興記念財団)
+    start: 2026-01
+    projects:
+      - title: Coded aperture optimization for mitigating aberration in large-format Fresnel lens towards shadowless projection mapping
+        url: https://www.yazaki-found.jp/results/2025
+    ja:
+      name: "国際交流援助 研究発表（中期）"
+      org: "公益財団法人 矢崎科学技術振興記念財団"
+    cv:
+      org: Yazaki Memorial Foundation for Promotion of Science and Technology
+      title: false
+      amount: 0.2M JPY / year
+
+  - id: spie-2026-support
+    name: SPIE Student Conference Support
+    org: SPIE Photonics West 2026
+    start: 2026-01
+    projects:
+      - title: Coded aperture optimization for mitigating aberration in large-format Fresnel lens towards shadowless projection mapping
+    cv:
+      name: SPIE Photonics West 2026 Student Conference Support
+      org: SPIE Photonics West
+      amount: 1,000 USD / year
+
+  - id: yoshimura
+    name: Yoshimura Foundation Scholarship
+    org: Yoshimura Foundation
+    start: 2023-04
+    end: 2025-03
+    ja:
+      name: "吉村財団 奨学金"
+      org: "一般財団法人 吉村財団"
+    cv:
+      amount: 0.96M JPY / year
+
+  - id: humanware
+    name: Humanware Innovation Program Scholarship
+    org: The University of Osaka
+    start: 2023-04
+    end: 2025-03
+    ja:
+      name: "ヒューマンウェアイノベーション博士課程プログラム 給付奨学金"
+      org: "大阪大学"
+    cv:
+      org: Humanware Innovation Program, The University of Osaka
+      amount: 0.62M (’23), 0.42M (’24) JPY / year

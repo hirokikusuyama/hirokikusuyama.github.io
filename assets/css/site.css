@@ -1,0 +1,382 @@
+/*
+ * Hiroki Kusuyama — static site
+ * 現行 Studio サイトの描画値（1440 / 768 / 390 px で計測）を基準にしています。
+ * ブレークポイントは現行サイトと同じ 840px（タブレット）と 540px（スマートフォン）。
+ */
+
+/* ---------- Fonts (self-hosted, SIL OFL 1.1) ---------- */
+@font-face { font-family: "Lato"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/lato-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Lato"; font-style: italic; font-weight: 400; font-display: swap; src: url("../fonts/lato-latin-400-italic.woff2") format("woff2"); }
+@font-face { font-family: "Lato"; font-style: normal; font-weight: 700; font-display: swap; src: url("../fonts/lato-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Lato"; font-style: italic; font-weight: 700; font-display: swap; src: url("../fonts/lato-latin-700-italic.woff2") format("woff2"); }
+@font-face { font-family: "Roboto"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/roboto-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Roboto"; font-style: italic; font-weight: 400; font-display: swap; src: url("../fonts/roboto-latin-400-italic.woff2") format("woff2"); }
+@font-face { font-family: "Roboto"; font-style: normal; font-weight: 700; font-display: swap; src: url("../fonts/roboto-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Roboto"; font-style: italic; font-weight: 700; font-display: swap; src: url("../fonts/roboto-latin-700-italic.woff2") format("woff2"); }
+@font-face { font-family: "Open Sans"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/open-sans-latin-400-normal.woff2") format("woff2"); }
+/* 日本語: Zen Maru Gothic（SIL OFL 1.1）。ビルド時にサイトで使う文字だけに絞った woff2 を作ります */
+@font-face { font-family: "Zen Maru Gothic"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/zen-maru-gothic-400.woff2") format("woff2"); }
+@font-face { font-family: "Zen Maru Gothic"; font-style: normal; font-weight: 700; font-display: swap; src: url("../fonts/zen-maru-gothic-700.woff2") format("woff2"); }
+
+:root {
+  --navy: #2d3651;
+  --navy-card: #2e3551;
+  --text: #333;
+  --heading: #111;
+  --link: #007cff;
+  --header-h: 70px;
+  /* 英字は Lato / Roboto / Open Sans、日本語は Zen Maru Gothic */
+  --lato: "Lato", "Zen Maru Gothic", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif;
+  --roboto: "Roboto", "Zen Maru Gothic", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif;
+  --opensans: "Open Sans", "Zen Maru Gothic", "Hiragino Sans", "Noto Sans JP", sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: #fff; color: var(--text); font-family: var(--lato); line-height: 1.4; }
+p, h1, h2, h3, ul, ol, figure { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--link); text-decoration: underline; }
+u { text-decoration: underline; }
+.ic { width: 1em; height: 1em; fill: currentColor; display: inline-block; vertical-align: middle; flex: none; }
+:focus-visible { outline: 2px solid #ffb300; outline-offset: 2px; }
+.skip { position: absolute; left: -9999px; top: 0; z-index: 100; background: #fff; color: #000; padding: 8px 12px; }
+.skip:focus { left: 8px; top: 8px; }
+
+/* ---------- Header / menu ---------- */
+.site-header {
+  position: fixed; inset: 0 0 auto 0; z-index: 50;
+  height: var(--header-h); background: var(--navy);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.header-spacer { height: var(--header-h); }
+.site-title {
+  margin-left: 20px; color: #fff; text-decoration: none;
+  font: 700 36px/1.4 var(--roboto); white-space: nowrap;
+}
+.site-nav { position: relative; align-self: stretch; display: flex; align-items: center; }
+.nav-toggle {
+  display: flex; align-items: center; background: none; border: 0; padding: 0; margin: 0;
+  color: #fff; cursor: pointer; font-size: 48px; line-height: 1;
+}
+.nav-toggle .nav-ic { width: 48px; height: 48px; }
+.nav-toggle[aria-expanded="true"] .nav-caret { transform: rotate(180deg); }
+.nav-menu {
+  position: absolute; right: 0; top: 58px; width: 178px;
+  background: var(--navy); padding: 10px; text-align: center;
+}
+.nav-menu[hidden] { display: none; }
+.nav-menu li { padding: 5.6px 0; }
+.nav-menu a { color: #fff; text-decoration: none; font: 700 24px/1.4 var(--roboto); }
+.nav-menu a:hover { text-decoration: underline; }
+
+/* JA / EN 切り替え（メニューボタンの左） */
+.lang-switch { display: flex; align-items: center; margin-right: 14px; font: 700 20px/1 var(--roboto); }
+.lang-switch li + li::before { content: "/"; color: rgba(255, 255, 255, .55); margin: 0 6px; font-weight: 400; }
+.lang-switch a { color: rgba(255, 255, 255, .6); text-decoration: none; padding: 4px 2px; }
+.lang-switch a:hover { color: #fff; text-decoration: underline; }
+.lang-switch a[aria-current="true"] { color: #fff; }
+
+/* ---------- Footer ---------- */
+.site-footer { background: #000; }
+.site-footer p { padding: 8px; color: #fff; text-align: center; font: 400 16px/1.4 var(--roboto); }
+
+/* ---------- Common sections ---------- */
+.sec { margin-bottom: 40px; }
+.sec-title { font: 700 32px/1.2 var(--lato); color: var(--heading); text-align: center; }
+.sec-inner { max-width: 80%; margin: 0 auto; }
+.sec-inner.narrow { max-width: 70%; }
+
+/* ---------- HOME: hero ---------- */
+.hero { background: #eee; margin-bottom: 30px; }
+.hero-row { display: flex; justify-content: center; align-items: center; padding-top: 10px; }
+.hero-photo {
+  flex: none; width: 220px; height: 220px; margin-right: 32px;
+  box-shadow: rgb(100, 100, 100) 2px 2px 5px 1px; overflow: hidden; background: #ccc;
+}
+.hero-photo img, .profile-photo img { width: 100%; height: 100%; object-fit: cover; }
+.identity { min-width: 0; }
+.identity-name { display: flex; align-items: center; gap: 20px; }
+.person-name { font: 700 40px/1.4 var(--roboto); color: var(--text); white-space: nowrap; }
+.social { display: flex; align-items: center; gap: 8px; }
+.social a { color: var(--text); display: flex; }
+.social-ic { width: 32px; height: 36px; }
+.social-scholar { width: 36px; }
+.email { display: flex; align-items: center; gap: 6px; font: 400 18px/1.4 var(--roboto); color: var(--text); }
+.mail-ic { width: 40px; height: 40px; padding: 4px; }
+.affil { padding: 5px; }
+.affil p { font: 400 20px/1.4 var(--lato); white-space: pre-wrap; }
+.affil strong { font-weight: 700; }
+.intro { max-width: 80%; margin: 0 auto; padding: 8px 0 18px; text-align: center; }
+.intro-title { font: 700 32px/1.4 var(--lato); color: var(--text); margin-bottom: 7px; }
+.intro-text { font: 400 20px/1.4 var(--lato); white-space: pre-wrap; }
+
+/* ---------- HOME: news ---------- */
+.sec-news .sec-title { margin-bottom: 5px; }
+.news-list { max-width: 80%; margin: 0 auto; }
+.news-row { display: flex; align-items: center; gap: 15px; margin-top: 5px; min-height: 45px; }
+.news-date { flex: none; width: calc(30% - 15.5px); margin-right: 5px; text-align: right; font: 400 20px/1.4 var(--lato); }
+.news-text { width: calc(70% - 4.5px); padding: 6px 0; font: 400 20px/1 var(--lato); white-space: pre-wrap; }
+.news-more { margin-top: 20px; }
+.news-more-btn {
+  display: flex; align-items: center; justify-content: center; margin: 0 auto;
+  width: 342px; height: 28px; border: 0; border-radius: 16px; background: #f2f2f2; cursor: pointer;
+  color: #757575; font: 400 20px/1 var(--roboto);
+}
+.news-more-btn span { white-space: pre; }
+.more-ic { width: 20px; height: 20px; color: #7d7d7d; transition: transform .3s; }
+.news-more-btn[aria-expanded="true"] .more-ic { transform: rotate(180deg); }
+.news-more-wrap { overflow: hidden; transition: height .3s cubic-bezier(.4, .4, 0, 1); }
+.news-more-wrap[hidden] { display: none; }
+
+/* ---------- HOME: projects carousel ---------- */
+.sec-projects { margin-bottom: 0; }
+.sec-projects .sec-title { margin-bottom: 20px; }
+.carousel {
+  --slide-h: 345px; --gap: 30px; --btn: 40px; --btn-gap: 24px;
+  max-width: 70%; margin: 0 auto; background: var(--navy-card);
+  box-shadow: rgba(0, 0, 0, .6) 0 0 5px 2px; padding: 10px 0 5px; overflow: hidden;
+}
+.carousel-viewport { overflow: hidden; }
+.carousel-track { display: flex; gap: var(--gap); width: max-content; transition: transform .3s cubic-bezier(0, 0, .99, .98); will-change: transform; }
+.carousel-track.no-anim { transition: none; }
+.slide { flex: none; display: flex; flex-direction: column; align-items: center; }
+.slide-img { height: var(--slide-h); border: 1px solid rgba(255, 255, 255, .75); background: #222; }
+.slide-img img, .slide-img .img-placeholder { height: 100%; width: auto; max-width: none; }
+.slide-title, .slide-venue { color: #fff; text-align: center; text-shadow: 1px 1px 2px rgba(0, 0, 0, .5); padding: 0 4px; }
+.slide-title { margin-top: 4px; font: 700 24px/1.2 var(--lato); white-space: nowrap; }
+.slide-venue { white-space: nowrap; }
+.slide-venue { margin-top: 4px; font: italic 400 20px/1.5 var(--roboto); }
+.carousel-controls { display: flex; justify-content: center; gap: var(--btn-gap); padding: 9px 0 5px; }
+.c-btn {
+  width: var(--btn); height: var(--btn); border-radius: 50%; border: 1px solid rgba(255, 255, 255, .8);
+  background: var(--navy-card); box-shadow: rgba(0, 0, 0, .2) 0 0 5px 1px inset; color: #fff;
+  display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer;
+}
+.c-btn .ic { width: 60%; height: 60%; }
+.c-toggle .ic { width: 45%; height: 45%; }
+.c-toggle .ic-play, .c-toggle[aria-pressed="true"] .ic-pause { display: none; }
+.c-toggle[aria-pressed="true"] .ic-play { display: inline-block; }
+.more-details {
+  display: flex; width: max-content; align-items: center; margin: 15px auto 40px;
+  color: #4a4a4a; text-decoration: none; font: 400 24px/1.4 var(--roboto);
+}
+.more-details span { text-decoration: underline; white-space: pre; }
+.chev-ic { width: 24px; height: 24px; }
+
+/* ---------- Publications ---------- */
+.pub-group { padding: 0 10px; display: flow-root; }
+.pub-group-title { margin: 10px 0; padding: 6px 0; font: 700 24px/1.4 var(--lato); color: var(--text); }
+.pub-num { margin: 10px 0; font: 400 16px/1.4 var(--lato); }
+.pub-text { margin: 10px 0; font: 400 16px/1.4 var(--lato); overflow-wrap: anywhere; white-space: pre-wrap; }
+.pubs-page { padding-top: 24px; }
+
+/* ---------- Awards / Grants ---------- */
+.award, .grant { padding: 0 10px; display: flow-root; }
+.award-title, .grant-title { margin: 10px 0; padding: 6px 0; font: 700 24px/1.4 var(--lato); color: var(--text); }
+.award-body, .grant-line { margin: 10px 0; font: 400 18px/1.4 var(--lato); white-space: pre-wrap; }
+.sec-grants .sec-title { margin-bottom: 10px; }
+.grant { text-align: center; }
+
+/* ---------- Academic service ---------- */
+.sec-service .sec-title { margin-bottom: 10px; }
+.service-list li { text-align: center; padding: 5.7px 10px; font: 400 24px/1.4 var(--lato); }
+
+/* ---------- Education table ---------- */
+.sec-edu .sec-title { margin-bottom: 20px; }
+.edu-table { margin: 0 auto; border-collapse: collapse; }
+.edu-table td { border: 1px solid #fff; padding: 5px; text-align: center; color: var(--heading); font: 400 18px/1.2 var(--lato); }
+.edu-period { background: #ddd; width: 210px; }
+.edu-label { background: #f6f6f6; width: 462px; }
+
+/* ---------- Profile page ---------- */
+.profile-hero { display: flex; justify-content: center; align-items: center; gap: 30px; padding: 30px; }
+.profile-photo { flex: none; width: 194px; height: 264px; overflow: hidden; background: #ccc; }
+.profile-hero .affil p { line-height: 1.1; }
+.profile-bar { height: 5px; margin: 2px 0 20px; background: #757575; box-shadow: rgb(172, 172, 172) 1px 1px 5px 0; }
+.sec-list { margin-bottom: 30px; }
+.sec-list .sec-title { margin-bottom: 14px; }
+.plain-list li { text-align: center; color: var(--heading); padding: 2.5px 0; font: 400 20px/1.2 var(--roboto); }
+.sec-photos { background: var(--navy); padding: 20px; margin-bottom: 41px; }
+.sec-photos .sec-title { color: #fff; margin-bottom: 12px; }
+.photos-frame { max-width: 1108px; margin: 0 auto; }
+.photos-img { width: 100%; border: 2px solid #fff; }
+
+/* ---------- Projects page (dark) ---------- */
+body.theme-dark { background: #000; color: #fff; }
+.page-title { margin: 30px 0 15px; text-align: center; color: #fff; font: 700 32px/1.2 var(--lato); }
+.project { max-width: 85%; margin: 0 auto 60px; padding: 5px; display: flex; flex-direction: column; align-items: center; }
+.project-head { display: flex; align-items: center; justify-content: center; }
+.project-link { flex: none; }
+.project-title { font: 700 28px/1.4 var(--roboto); color: #fff; text-align: center; }
+.project-link { display: flex; align-items: center; justify-content: center; margin-left: 5px; width: 36px; height: 36px; color: #fff; }
+.project-link .ic { width: 36px; height: 36px; }
+.project-link-github .ic { width: 31px; height: 31px; }
+.project-link-youtube { width: 40px; }
+.project-link-youtube .ic { width: 34px; height: 34px; }
+.project-meta { padding: 10px; text-align: center; }
+.project-meta p { font: 400 24px/1.4 var(--roboto); color: #fff; }
+.project-venue em { font-style: italic; }
+.project-img, .project .img-placeholder { width: 100%; max-width: 1038px; }
+.project-img.has-border { border: 2px solid #fff; }
+.project-desc { max-width: 1038px; margin-top: 15px; text-align: center; font: 400 24px/1.4 var(--opensans); color: #fff; }
+
+/* ---------- Placeholder for missing images ---------- */
+.img-placeholder {
+  display: flex; align-items: center; justify-content: center; width: 100%; height: 100%;
+  background: repeating-linear-gradient(45deg, #d9d9d9 0 12px, #cfcfcf 12px 24px);
+  color: #555; font: 400 12px/1.4 var(--roboto); text-align: center;
+}
+
+.notfound { padding: 60px 20px; text-align: center; }
+
+/* ======================================================================
+   Tablet (≤ 840px)
+   ====================================================================== */
+@media screen and (max-width: 840px) {
+  :root { --header-h: 50px; }
+  .site-title { margin-left: 15px; font-size: 20px; }
+  .nav-toggle { margin-right: 5px; }
+  .nav-toggle .nav-ic { width: 28px; height: 28px; }
+  .nav-menu { top: 40px; }
+  .nav-menu li { padding: 4px 0; }
+  .nav-menu a { font-size: 18px; }
+  .lang-switch { font-size: 15px; margin-right: 6px; }
+  .lang-switch li + li::before { margin: 0 4px; }
+  .site-footer p { font-size: 14px; }
+
+  .sec-title { font-size: 24px; }
+  .sec-inner.narrow { max-width: 80%; }
+
+  .hero-photo { width: 173px; height: 173px; }
+  .person-name { font-size: 24px; }
+  .identity-name { gap: 12px; }
+  .social { gap: 6px; }
+  .social-ic { width: 22px; height: 24px; }
+  .social-scholar { width: 24px; }
+  .email { font-size: 12px; gap: 4px; }
+  .mail-ic { width: 26px; height: 26px; padding: 3px; }
+  .affil p { font-size: 14px; }
+  .intro-title { font-size: 24px; }
+  .intro-text { font-size: 14px; }
+
+  .news-row { min-height: 31px; }
+  .news-date { font-size: 14px; }
+  .news-text { font-size: 15px; }
+  .news-more-btn { width: 180px; height: 24px; font-size: 14px; }
+  .more-ic { width: 14px; height: 14px; }
+
+  .carousel { --slide-h: 193px; --gap: 20px; --btn: 28px; --btn-gap: 14px; }
+  .slide-title { font-size: 14px; }
+  .slide-venue { font-size: 12px; }
+  .carousel-controls { padding: 6px 0 4px; }
+  .more-details { font-size: 18px; }
+  .chev-ic { width: 18px; height: 18px; }
+
+  .pub-group-title, .award-title, .grant-title { font-size: 20px; padding: 3px 0; }
+  .pub-num, .pub-text { font-size: 16px; }
+  .award-body, .grant-line { font-size: 14px; }
+  .pubs-page { padding-top: 20px; }
+  .service-list li { font-size: 20px; padding: 0 10px; }
+
+  .sec-edu .sec-title { margin-bottom: 24px; }
+  .edu-table td { font-size: 12px; padding: 4px 5px; }
+  .edu-period { width: 142px; }
+  .edu-label { width: 305px; }
+
+  .profile-hero { gap: 20px; padding: 15px; }
+  .profile-photo { width: 137px; height: 188px; }
+  .plain-list li { font-size: 16px; padding: 3.2px 0; }
+  .sec-list .sec-title { margin-bottom: 10px; }
+
+  .page-title { margin: 15px 0 10px; font-size: 24px; }
+  .project-title { font-size: 18px; }
+  .project-link { width: 36px; height: 24px; }
+  .project-link .ic, .project-link-youtube .ic { width: 24px; height: 24px; }
+  .project-link-github .ic { width: 22px; height: 22px; }
+  .project-meta p, .project-desc { font-size: 14px; }
+}
+
+/* ======================================================================
+   Smartphone (≤ 540px)
+   ====================================================================== */
+@media screen and (max-width: 540px) {
+  :root { --header-h: 40px; }
+  .site-title { font-size: 18px; }
+  .nav-toggle .nav-ic { width: 22px; height: 22px; }
+  .nav-menu { top: 30px; width: 91px; }
+  .nav-menu li { padding: 1.2px 0; }
+  .nav-menu a { font-size: 14px; }
+  .lang-switch { font-size: 12px; margin-right: 2px; }
+  .lang-switch li + li::before { margin: 0 3px; }
+  .site-footer p { font-size: 10px; }
+
+  .sec { margin-bottom: 20px; }
+  .sec-list { margin-bottom: 30px; }
+  .sec-title { font-size: 16px; }
+
+  .hero { margin-bottom: 15px; }
+  .hero-row { gap: 4px; padding-top: 0; align-items: center; height: 111px; }
+  .intro { padding: 2px 0 10px; }
+  .hero-photo { width: 90px; height: 90px; margin-right: 6px; }
+  .person-name { font-size: 18px; }
+  .identity-name { gap: 6px; }
+  .social { gap: 3px; }
+  .social-ic { width: 15px; height: 17px; }
+  .social-scholar { width: 17px; }
+  .email { font-size: 10px; gap: 2px; }
+  .mail-ic { width: 16px; height: 16px; padding: 1px; }
+  .affil p { font-size: 10px; }
+  .intro-title { font-size: 16px; margin-bottom: 4px; }
+  .intro-text { font-size: 10px; }
+
+  .news-row { min-height: 34px; }
+  .news-text { padding: 5px 0; }
+  .news-date { font-size: 12px; }
+  .news-text { font-size: 12px; }
+  .news-more-btn { width: 94px; height: 17px; font-size: 10px; }
+  .more-ic { width: 10px; height: 10px; }
+
+  .sec-projects .sec-title { margin-bottom: 5px; }
+  .carousel { --slide-h: 164px; --gap: 10px; --btn: 16px; --btn-gap: 5px; }
+  .slide-title { font-size: 11px; }
+  .slide-venue { font-size: 10px; }
+  .carousel-controls { padding: 5px 0 4px; }
+  .c-btn { border-width: 1px; }
+  .more-details { font-size: 12px; margin: 15px auto 20px; }
+  .chev-ic { width: 12px; height: 12px; }
+
+  .pub-group-title, .award-title, .grant-title { font-size: 14px; padding: 0; }
+  .pub-num, .pub-text { font-size: 12px; }
+  .award-body, .grant-line { font-size: 11px; }
+  .pubs-page { padding-top: 15px; }
+  .service-list li { font-size: 14px; line-height: 1.2; }
+
+  .sec-edu { margin-bottom: 40px; }
+  .sec-edu .sec-title { margin-bottom: 13px; }
+  .edu-table td { font-size: 10px; padding: 2.5px 5px; }
+  .edu-period { width: 118px; }
+  .edu-label { width: 232px; }
+
+  .profile-hero { gap: 10px; padding: 8px; }
+  .profile-photo { width: 83px; height: 127px; }
+  .sec-list .sec-title, .sec-photos .sec-title { font-size: 20px; }
+  .plain-list li { font-size: 12px; padding: 4.8px 0; }
+  .sec-photos .sec-title { margin-bottom: 1px; }
+
+  .page-title { margin: 15px 0 10px; font-size: 16px; }
+  .project-title { font-size: 12px; }
+  .project-meta p, .project-desc { font-size: 10px; }
+}
+
+/* ---------- 日本語版: 和文は行間を少し広げ、小書きのかなを行頭に置かない ---------- */
+.lang-ja { line-break: strict; }
+.lang-ja .intro-text { line-height: 1.75; }
+.lang-ja .news-text { line-height: 1.5; }
+.lang-ja .project-desc { line-height: 1.7; }
+.lang-ja .award-body, .lang-ja .grant-line, .lang-ja .edu-label { line-height: 1.5; }
+
+@media (prefers-reduced-motion: reduce) {
+  .carousel-track, .news-more-wrap, .more-ic { transition: none !important; }
+}

@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>業績データの管理</title>
+<link rel="icon" href="/assets/img/favicon.png">
+<style>
+  :root { --navy: #2d3651; --line: #d8dbe2; --muted: #667085; --ok: #157347; --ng: #b42318; --accent: #1d4ed8; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 14px/1.5 -apple-system, "Hiragino Sans", "Noto Sans JP", "Segoe UI", sans-serif; color: #1f2430; background: #f4f5f8; }
+  header { background: var(--navy); color: #fff; padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
+  header h1 { font-size: 16px; margin: 0 8px 0 0; }
+  header .spacer { flex: 1; }
+  .chip { font-size: 12px; padding: 2px 8px; border-radius: 10px; background: rgba(255,255,255,.15); }
+  .btn { border: 1px solid var(--line); background: #fff; color: #1f2430; border-radius: 6px; padding: 6px 12px; font: inherit; cursor: pointer; text-decoration: none; display: inline-block; }
+  .btn:hover { border-color: #98a2b3; }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+  .btn.danger { color: var(--ng); border-color: #f1b8b3; }
+  .btn.small { padding: 3px 8px; font-size: 12px; }
+  header .btn { background: transparent; color: #fff; border-color: rgba(255,255,255,.4); }
+  :focus-visible { outline: 2px solid #f59e0b; outline-offset: 2px; }
+  nav.tabs { display: flex; gap: 4px; padding: 10px 18px 0; border-bottom: 1px solid var(--line); background: #fff; }
+  nav.tabs button { border: 0; background: none; padding: 8px 14px; font: inherit; cursor: pointer; border-bottom: 3px solid transparent; color: var(--muted); }
+  nav.tabs button[aria-selected="true"] { color: #1f2430; font-weight: 700; border-bottom-color: var(--accent); }
+  main { display: grid; grid-template-columns: minmax(280px, 420px) minmax(0, 1fr); gap: 16px; padding: 16px 18px; align-items: start; }
+  .panel { background: #fff; border: 1px solid var(--line); border-radius: 8px; }
+  .list-tools { display: flex; gap: 6px; padding: 10px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+  .list-tools input, .list-tools select { flex: 1; min-width: 120px; }
+  input, select, textarea { font: inherit; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; width: 100%; background: #fff; }
+  textarea { min-height: 64px; resize: vertical; }
+  ul.items { list-style: none; margin: 0; padding: 0; max-height: calc(100vh - 220px); overflow: auto; }
+  ul.items li button { all: unset; display: block; width: 100%; box-sizing: border-box; padding: 8px 12px; border-bottom: 1px solid #eef0f4; cursor: pointer; }
+  ul.items li button:hover { background: #f6f8fc; }
+  ul.items li button[aria-current="true"] { background: #e8efff; }
+  ul.items .meta { font-size: 12px; color: var(--muted); display: flex; gap: 6px; align-items: center; }
+  ul.items .title { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .group-h { padding: 6px 12px; background: #f6f7fa; font-size: 12px; font-weight: 700; color: var(--muted); border-bottom: 1px solid #eef0f4; position: sticky; top: 0; }
+  .badge { font-size: 11px; padding: 0 6px; border-radius: 8px; background: #eef0f4; color: #475467; }
+  .badge.off { background: #fff1f0; color: var(--ng); }
+  .editor { padding: 14px 16px; }
+  .editor h2 { font-size: 15px; margin: 0 0 10px; }
+  .grid { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 8px 12px; align-items: start; }
+  .grid label { padding-top: 6px; font-weight: 600; font-size: 13px; }
+  .grid .help { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .grid .check { display: flex; gap: 8px; align-items: center; padding-top: 6px; }
+  .grid .check input { width: auto; }
+  fieldset { border: 1px dashed var(--line); border-radius: 8px; margin: 12px 0 0; padding: 10px 12px; }
+  legend { font-size: 12px; font-weight: 700; color: var(--muted); padding: 0 4px; }
+  .actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; align-items: center; }
+  .actions .spacer { flex: 1; }
+  .preview { margin-top: 14px; display: grid; gap: 8px; }
+  .preview .box { border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; background: #fafbfc; }
+  .preview .box h3 { margin: 0 0 4px; font-size: 12px; color: var(--muted); }
+  .preview .hp { font-family: Lato, "Hiragino Sans", sans-serif; }
+  .preview .hp a { color: #007cff; }
+  .preview pre, .log pre { margin: 0; white-space: pre-wrap; font-size: 12px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  .msg { margin-top: 12px; padding: 10px 12px; border-radius: 6px; white-space: pre-wrap; }
+  .msg.ok { background: #ecfdf3; color: var(--ok); border: 1px solid #abefc6; }
+  .msg.ng { background: #fef3f2; color: var(--ng); border: 1px solid #fecdca; }
+  .msg a { color: inherit; font-weight: 700; }
+  .log { margin-top: 10px; }
+  .empty { padding: 40px 16px; color: var(--muted); text-align: center; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; } .grid { grid-template-columns: 1fr; } .grid label { padding-top: 0; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>業績データの管理</h1>
+  <span class="chip" id="tex-chip"></span>
+  <span class="spacer"></span>
+  <button class="btn" id="rebuild" type="button">HP と CV を作り直す</button>
+  <a class="btn" href="/" target="_blank" rel="noopener">HP を開く</a>
+  <a class="btn" id="open-cv" href="/admin/cv.pdf" target="_blank" rel="noopener">CV を開く</a>
+</header>
+<nav class="tabs" role="tablist" aria-label="データの種類">
+  <button role="tab" data-tab="publications" aria-selected="true">業績（論文・発表）</button>
+  <button role="tab" data-tab="awards" aria-selected="false">受賞</button>
+  <button role="tab" data-tab="news" aria-selected="false">News</button>
+  <button role="tab" data-tab="grants" aria-selected="false">助成・奨学金</button>
+  <button role="tab" data-tab="experience" aria-selected="false">経歴</button>
+</nav>
+<main>
+  <section class="panel" aria-label="一覧">
+    <div class="list-tools">
+      <button class="btn primary" id="new" type="button">＋ 新規追加</button>
+      <input id="q" type="search" placeholder="絞り込み（題名・著者・id）" aria-label="絞り込み">
+    </div>
+    <ul class="items" id="items"></ul>
+  </section>
+  <section class="panel editor" id="editor" aria-live="polite"><div class="empty">左の一覧から選ぶか「＋ 新規追加」を押してください。</div></section>
+</main>
+
+<script>
+(function () {
+  "use strict";
+  const TOKEN = "__ADMIN_TOKEN__";
+  const KIND_LABEL = { journal: "Journal Articles（論文誌）", international: "International Conference（国際会議）", domestic: "Domestic Conference（国内発表）", invited: "Invited Talk（招待講演）", misc: "Miscellaneous", other: "Others（報道など・HPのみ）" };
+  const TAB_LABEL = { publications: "業績", awards: "受賞", news: "News", grants: "助成・奨学金", experience: "経歴" };
+  let data = null, tab = "publications", current = null, original = null, idTouched = false, previewTimer = null;
+
+  const $ = (s, el) => (el || document).querySelector(s);
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const clone = o => JSON.parse(JSON.stringify(o));
+  const ymNow = () => new Date().toISOString().slice(0, 7);
+
+  async function api(path, body) {
+    const r = await fetch("/admin/api/" + path, body === undefined ? {} : {
+      method: "POST", headers: { "Content-Type": "application/json", "X-Admin-Token": TOKEN }, body: JSON.stringify(body)
+    });
+    const j = await r.json().catch(() => ({ error: "応答を読めません (" + r.status + ")" }));
+    if (!r.ok && !j.error) j.error = "エラー (" + r.status + ")";
+    return j;
+  }
+
+  // ---------- 値の出し入れ ----------
+  const get = (o, path) => path.split(".").reduce((a, k) => (a && typeof a === "object" ? a[k] : undefined), o);
+  function set(o, path, v) {
+    const ks = path.split("."); let a = o;
+    for (let i = 0; i < ks.length - 1; i++) { if (!a[ks[i]] || typeof a[ks[i]] !== "object") a[ks[i]] = {}; a = a[ks[i]]; }
+    const last = ks[ks.length - 1];
+    if (v === "" || v == null || (Array.isArray(v) && !v.length)) delete a[last]; else a[last] = v;
+  }
+  function splitNames(s) {
+    const lines = s.split(/\n/).map(x => x.trim()).filter(Boolean);
+    if (lines.length === 1 && /,/.test(lines[0])) return lines[0].split(/\s*,\s*(?:and\s+)?|\s+and\s+/).map(x => x.trim()).filter(Boolean);
+    return lines;
+  }
+
+  // ---------- 入力欄の定義 ----------
+  const isOther = it => it.kind === "other";
+  const cvOn = it => it.cv !== false;
+  const FIELDS = {
+    publications: [
+      { key: "kind", label: "区分", type: "select", options: () => data.meta.kinds.map(k => [k, KIND_LABEL[k]]) },
+      { key: "id", label: "id", type: "text", help: "英小文字・数字・ハイフン。受賞や News から参照する名前です（新規時は自動で候補を入れます）" },
+      { key: "date", label: "年月", type: "month", help: "HP の (2026.3) と並び順に使います" },
+      { key: "text", label: "表示文", type: "text", show: isOther, help: "Others はこの文がそのままリンクになります" },
+      { key: "authors", label: "著者", type: "lines", show: it => !isOther(it), help: "1行に1名（「A, B, and C」の貼り付けも可）。同等貢献は名前の後ろに *。本人名には自動で下線" },
+      { key: "title", label: "題名", type: "text", show: it => !isOther(it), help: "国内発表は日本語の題名（CV 用の英語題名は下の CV 欄に）" },
+      { key: "venue", label: "発表先", type: "text", show: it => !isOther(it) },
+      { key: "details", label: "巻号・頁・年", type: "text", show: it => it.kind === "journal", help: "例: Vol. 34, Issue 5, pp. 7791-7808, 2026.（末尾の句点まで）" },
+      { key: "url", label: "URL", type: "text", help: "論文誌は HP に [link] として出ます" },
+      { key: "doi", label: "DOI", type: "text", show: it => !isOther(it), help: "CV に出ます（例: 10.1364/OE.587813）" },
+      { key: "hp", label: "HP に表示", type: "bool", default: true },
+      { group: "CV", show: it => !isOther(it), fields: [
+        { key: "cv", label: "CV に表示", type: "cvbool" },
+        { key: "cv.title", label: "CV の題名", type: "text", show: cvOn, help: "空欄なら上の題名" },
+        { key: "cv.authors", label: "CV の著者", type: "lines", show: cvOn, help: "空欄なら上の著者（国内発表は英語表記を入れてください）" },
+        { key: "cv.venue", label: "CV の発表先", type: "text", show: cvOn },
+        { key: "cv.date", label: "CV の年月", type: "month", show: cvOn, help: "通常は空欄（上の年月を使用）" },
+        { key: "cv.note", label: "CV の補足", type: "text", show: cvOn, help: "例: [Oral, Referred]、[20.6% (160/775)]" },
+        { key: "cv.award", label: "CV の受賞行", type: "text", show: cvOn, help: "例: Best Paper Award" }
+      ] },
+      { group: "日本語版（/ja/）", show: it => true, fields: [
+        { key: "ja.title", label: "日本語版の題名", type: "text", show: it => !isOther(it), help: "通常は空欄（英語の論文は英語のまま。国内発表は上の題名がすでに日本語）" },
+        { key: "ja.venue", label: "日本語版の発表先", type: "text", show: it => !isOther(it), help: "日本語の正式名称がある国内の会議などだけ" },
+        { key: "ja.text", label: "日本語版の表示文", type: "text", show: isOther }
+      ] }
+    ],
+    awards: [
+      { key: "id", label: "id", type: "text" },
+      { key: "title", label: "名称", type: "text", help: "HP では後ろに (March, 2026) が付きます" },
+      { key: "date", label: "年月", type: "month" },
+      { key: "paper", label: "対象の業績", type: "select", options: () => [["", "（なし）"]].concat(data.publications.map(p => [p.id, p.id + " — " + (p.title || p.text || "").slice(0, 60)])) },
+      { key: "hp_body", label: "HP の本文", type: "textarea", help: "空欄で対象の業績から自動作成（著者, “題名,” 発表先, 年.）" },
+      { group: "CV", fields: [
+        { key: "cv", label: "CV に表示", type: "cvbool" },
+        { key: "cv.title", label: "CV の名称", type: "text", show: cvOn },
+        { key: "cv.authors", label: "CV の著者", type: "lines", show: cvOn, help: "空欄なら対象の業績の著者" },
+        { key: "cv.org", label: "授与元", type: "text", show: cvOn },
+        { key: "cv.description", label: "説明", type: "textarea", show: cvOn, help: "空欄なら “Awarded for the exceptional research paper titled …”" },
+        { key: "cv.date", label: "CV の年月", type: "month", show: cvOn }
+      ] },
+      { group: "日本語版（/ja/）", fields: [
+        { key: "ja.title", label: "日本語版の名称", type: "text", help: "空欄なら英語の名称（英語の賞はそのままで可）" },
+        { key: "ja.hp_body", label: "日本語版の本文", type: "textarea", help: "空欄なら英語版と同じ本文" }
+      ] }
+    ],
+    news: [
+      { key: "date", label: "日付", type: "date" },
+      { key: "text", label: "本文", type: "textarea", help: "リンクは [表示文字](https://...) と書きます" },
+      { key: "ja.text", label: "日本語版の本文", type: "textarea", help: "日本語版（/ja/）に出す文。空欄なら英語のまま" },
+      { key: "award", label: "関連する受賞", type: "select", options: () => [["", "（なし）"]].concat(data.awards.map(a => [a.id, a.title])) },
+      { key: "publication", label: "関連する業績", type: "select", options: () => [["", "（なし）"]].concat(data.publications.map(p => [p.id, p.id])) },
+      { key: "grant", label: "関連する助成", type: "select", options: () => [["", "（なし）"]].concat(data.grants.map(g => [g.id, g.name])) }
+    ],
+    grants: [{ key: "__yaml", label: "内容（YAML）", type: "yaml", help: "課題が複数ある助成などに対応するため YAML で編集します。書き方は content/grants.yaml の先頭の説明を参照" }],
+    experience: [{ key: "__yaml", label: "内容（YAML）", type: "yaml", help: "HP の表（label・期間）と CV（cv:）を一緒に編集します。書き方は content/experience.yaml の先頭の説明を参照" }]
+  };
+
+  // ---------- 一覧 ----------
+  function rowsFor(t) {
+    const q = $("#q").value.trim().toLowerCase();
+    const match = it => !q || JSON.stringify(it).toLowerCase().includes(q);
+    return (data[t] || []).filter(match);
+  }
+  function label(t, it) {
+    if (t === "publications") return it.title || it.text || it.id;
+    if (t === "awards") return it.title;
+    if (t === "news") return (it.text || "").replace(/\[([^\]]*)\]\([^)]*\)/g, "$1");
+    if (t === "grants") return it.name;
+    return it.label || (it.cv && (it.cv.position || it.cv.degree)) || it.id;
+  }
+  function keyOf(t, it) { return t === "news" ? "n" + it._index : it.id; }
+  function renderList() {
+    const ul = $("#items"); ul.innerHTML = "";
+    const rows = rowsFor(tab);
+    const groups = tab === "publications" ? data.meta.kinds.map(k => [KIND_LABEL[k], rows.filter(r => r.kind === k)]) : [[null, rows]];
+    groups.forEach(([g, list]) => {
+      if (g) { const h = document.createElement("li"); h.className = "group-h"; h.textContent = g + "（" + list.length + "）"; ul.appendChild(h); }
+      list.forEach(it => {
+        const li = document.createElement("li"), b = document.createElement("button");
+        b.type = "button";
+        const badges = [];
+        if (it.hp === false) badges.push('<span class="badge off">HP なし</span>');
+        if (it.cv === false) badges.push('<span class="badge off">CV なし</span>');
+        b.innerHTML = '<span class="meta">' + esc(it.date || it.start || "") + (it.id ? " · " + esc(it.id) : "") + " " + badges.join(" ") + '</span><span class="title">' + esc(label(tab, it)) + "</span>";
+        if (original && keyOf(tab, original) === keyOf(tab, it)) b.setAttribute("aria-current", "true");
+        b.addEventListener("click", () => openItem(it));
+        li.appendChild(b); ul.appendChild(li);
+      });
+    });
+    if (!rows.length) ul.innerHTML = '<li class="empty">該当する項目がありません</li>';
+  }
+
+  // ---------- 編集 ----------
+  function blank() {
+    if (tab === "publications") return { kind: "international", date: ymNow(), authors: data.meta.me.slice(0, 1) };
+    if (tab === "awards") return { date: ymNow() };
+    if (tab === "news") return { date: new Date().toISOString().slice(0, 10), text: "" };
+    if (tab === "grants") return { id: "", name: "", org: "", start: ymNow() };
+    return { id: "", label: "", start: ymNow(), cv: { section: "work", position: "", company: "", location: "" } };
+  }
+  async function openItem(it) {
+    original = it ? clone(it) : null;
+    current = it ? clone(it) : blank();
+    idTouched = !!it;
+    if (tab === "grants" || tab === "experience") {
+      const src = clone(current); delete src._index;
+      const r = await api("to-yaml", { collection: tab, item: src });
+      current.__yaml = r.yaml || "";
+    }
+    renderEditor(); renderList();
+  }
+  function control(f, it) {
+    const id = "f-" + f.key.replace(/\./g, "-");
+    const v = get(it, f.key);
+    if (f.type === "select") {
+      const opts = f.options().map(([k, t]) => `<option value="${esc(k)}"${k === (v || "") ? " selected" : ""}>${esc(t)}</option>`).join("");
+      return `<select id="${id}" data-key="${f.key}">${opts}</select>`;
+    }
+    if (f.type === "bool") return `<div class="check"><input type="checkbox" id="${id}" data-key="${f.key}" data-type="bool"${v === false ? "" : " checked"}><span>表示する</span></div>`;
+    if (f.type === "cvbool") return `<div class="check"><input type="checkbox" id="${id}" data-key="cv" data-type="cvbool"${it.cv === false ? "" : " checked"}><span>CV に載せる</span></div>`;
+    if (f.type === "lines") return `<textarea id="${id}" data-key="${f.key}" data-type="lines" rows="3">${esc((v || []).join("\n"))}</textarea>`;
+    if (f.type === "textarea") return `<textarea id="${id}" data-key="${f.key}" rows="3">${esc(v || "")}</textarea>`;
+    if (f.type === "yaml") return `<textarea id="${id}" data-key="__yaml" rows="18" spellcheck="false" style="font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px">${esc(it.__yaml || "")}</textarea>`;
+    const type = f.type === "month" ? "month" : f.type === "date" ? "date" : "text";
+    const ph = type === "month" ? ' placeholder="2026-03" pattern="\\d{4}-\\d{2}"' : type === "date" ? ' placeholder="2026-04-01"' : "";
+    return `<input id="${id}" data-key="${f.key}" type="${type}"${ph} value="${esc(v || "")}">`;
+  }
+  function fieldsHtml(fields, it) {
+    return fields.filter(f => !f.show || f.show(it)).map(f => {
+      if (f.group) return `<fieldset><legend>${f.group}</legend><div class="grid">${fieldsHtml(f.fields, it)}</div></fieldset>`;
+      const id = "f-" + f.key.replace(/\./g, "-");
+      return `<label for="${id}">${f.label}</label><div>${control(f, it)}${f.help ? `<div class="help">${f.help}</div>` : ""}</div>`;
+    }).join("");
+  }
+  function renderEditor(message) {
+    const ed = $("#editor"), it = current, isNew = !original;
+    const title = (isNew ? "新規追加：" : "編集：") + TAB_LABEL[tab];
+    const flat = FIELDS[tab].filter(f => !f.group), groups = FIELDS[tab].filter(f => f.group);
+    ed.innerHTML = `<h2>${title}</h2>
+      <form id="form" novalidate>
+        <div class="grid">${fieldsHtml(flat, it)}</div>
+        ${fieldsHtml(groups, it)}
+        <div class="actions">
+          <button class="btn primary" type="submit">保存して HP・CV に反映</button>
+          ${tab === "publications" ? '<button class="btn" type="button" id="fill-test">テスト用の値を入れる</button>' : ""}
+          <span class="spacer"></span>
+          ${isNew ? "" : '<button class="btn danger" type="button" id="del">削除</button>'}
+        </div>
+      </form>
+      <div class="preview" id="preview"></div>
+      <div id="result">${message || ""}</div>`;
+    const form = $("#form");
+    form.addEventListener("input", onInput);
+    form.addEventListener("change", e => { onInput(e); if (e.target.dataset.key === "kind" || e.target.dataset.type === "cvbool") renderEditor(); });
+    form.addEventListener("submit", e => { e.preventDefault(); save(); });
+    if ($("#del")) $("#del").addEventListener("click", del);
+    if ($("#fill-test")) $("#fill-test").addEventListener("click", fillTest);
+    schedulePreview();
+  }
+  function onInput(e) {
+    const el = e.target, key = el.dataset.key; if (!key) return;
+    if (key === "__yaml") { current.__yaml = el.value; return; }
+    if (el.dataset.type === "bool") set(current, key, el.checked ? undefined : false);
+    else if (el.dataset.type === "cvbool") current.cv = el.checked ? (current.cv && current.cv !== false ? current.cv : {}) : false;
+    else if (el.dataset.type === "lines") set(current, key, splitNames(el.value));
+    else set(current, key, el.value.trim() === "" ? "" : el.value);
+    if (key === "id") idTouched = true;
+    if (!original && !idTouched && tab === "publications" && ["authors", "date", "venue", "kind"].includes(key)) suggestId();
+    if (!original && !idTouched && tab === "awards" && ["title", "date"].includes(key)) suggestAwardId();
+    schedulePreview();
+  }
+  const slug = s => (s || "").normalize("NFKD").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  function uniq(base) {
+    const all = new Set([...data.publications, ...data.awards, ...data.grants, ...data.experience].map(x => x.id));
+    let id = base, n = 2; while (all.has(id)) id = base + "-" + n++; return id;
+  }
+  function suggestId() {
+    const it = current;
+    const first = (it.authors && it.authors[0] || "").replace(/\*$/, "").trim();
+    const last = slug(first.split(/\s+/).pop()) || "paper";
+    const year = (it.date || "").slice(0, 4);
+    const ac = (it.venue || "").match(/\(([^)]+)\)/); const v = slug(ac ? ac[1] : (it.venue || "").split(/[ ,]/)[0]).replace(/-/g, "");
+    const id = uniq(last + year + (v ? "-" + v : ""));
+    current.id = id; const el = $("#f-id"); if (el) el.value = id;
+  }
+  function suggestAwardId() {
+    const id = uniq(slug((current.title || "").split(/\s+/).slice(0, 3).join(" ")) + "-" + (current.date || "").slice(0, 4));
+    current.id = id; const el = $("#f-id"); if (el) el.value = id;
+  }
+  function fillTest() {
+    const stamp = new Date().toISOString().replace(/[-:T]/g, "").slice(0, 12);
+    current = { kind: "international", id: "test-" + stamp, date: ymNow(), authors: [data.meta.me[0] || "Hiroki Kusuyama", "Daisuke Iwai"],
+      title: "TEST ENTRY for synchronization check (please delete)", venue: "Test Conference " + new Date().getFullYear(), cv: { note: "[Test]" } };
+    idTouched = true; renderEditor('<div class="msg ok">テスト用の値を入れました。「保存」すると HOME・Publication・CV に反映され、確認後にこの画面から削除できます。</div>');
+  }
+  function schedulePreview() {
+    clearTimeout(previewTimer);
+    if (!["publications", "awards", "news"].includes(tab)) { $("#preview").innerHTML = ""; return; }
+    previewTimer = setTimeout(async () => {
+      const r = await api("preview", { collection: tab, item: current });
+      const box = $("#preview"); if (!box) return;
+      if (r.error) { box.innerHTML = `<div class="box"><h3>プレビュー</h3><pre>${esc(r.error)}</pre></div>`; return; }
+      box.innerHTML = (r.hp != null ? `<div class="box"><h3>HP での表示</h3><div class="hp">${r.hp}</div></div>` : "") +
+        (r.hp_ja != null ? `<div class="box"><h3>日本語版（/ja/）での表示</h3><div class="hp" lang="ja">${r.hp_ja}</div></div>` : "") +
+        (r.cv != null ? `<div class="box"><h3>CV（LaTeX）</h3><pre>${esc(r.cv)}</pre></div>` : "");
+    }, 350);
+  }
+
+  async function prepared() {
+    if (tab === "grants" || tab === "experience") {
+      const r = await api("from-yaml", { yaml: current.__yaml || "" });
+      if (r.error) throw new Error(r.error);
+      return r.item;
+    }
+    const it = clone(current); delete it._index; delete it.__yaml;
+    if (it.ja && typeof it.ja === "object" && !Object.keys(it.ja).length) delete it.ja;
+    if (it.cv && typeof it.cv === "object" && !Object.keys(it.cv).length) delete it.cv;
+    return it;
+  }
+  function checkLinks(t, it) {
+    const links = [];
+    if (t === "publications" && it.hp !== false) { links.push(`<a href="/1/#${esc(it.id)}" target="_blank">HOME の Publications</a>`, `<a href="/4/#${esc(it.id)}" target="_blank">Publication ページ</a>`); }
+    if (t === "awards") links.push(`<a href="/1/#${esc(it.id)}" target="_blank">HOME の Awards</a>`);
+    if (t === "grants") links.push(`<a href="/1/#${esc(it.id)}" target="_blank">HOME の Scholarships…</a>`);
+    if (t === "news" || t === "experience") links.push(`<a href="/1/" target="_blank">HOME</a>`);
+    if (t === "experience") links.push(`<a href="/2/" target="_blank">Profile</a>`);
+    if (["publications", "awards", "grants", "news", "experience"].includes(t)) links.push(`<a href="/ja/1/${t === "news" || t === "experience" ? "" : "#" + esc(it.id)}" target="_blank">日本語版 HOME</a>`);
+    if (it.cv !== false && t !== "news") links.push(data.meta.cv_pdf ? `<a href="/admin/cv.pdf" target="_blank">CV（PDF）</a>` : `<a href="/admin/cv-publications.tex" target="_blank">CV の生成 .tex</a>`);
+    return links.join("　");
+  }
+  async function save() {
+    let item;
+    try { item = await prepared(); } catch (e) { $("#result").innerHTML = `<div class="msg ng">${esc(e.message)}</div>`; return; }
+    $("#result").innerHTML = '<div class="msg">保存して作り直しています…</div>';
+    const body = { collection: tab, item };
+    if (original) { if (tab === "news") body.original_index = original._index; else body.original_id = original.id; }
+    const r = await api("save", body);
+    if (r.error) { $("#result").innerHTML = `<div class="msg ng">${esc(r.error)}</div>`; return; }
+    await reload();
+    const saved = tab === "news" ? data.news.find(n => n.date === item.date && n.text === item.text) : data[tab].find(x => x.id === item.id);
+    original = saved ? clone(saved) : null; current = saved ? clone(saved) : current;
+    if (tab === "grants" || tab === "experience") { const y = await api("to-yaml", { collection: tab, item: (({ _index, ...o }) => o)(current) }); current.__yaml = y.yaml; }
+    renderList();
+    renderEditor(buildMessage(r, "保存しました。", item));
+  }
+  async function del() {
+    const name = label(tab, original);
+    if (!confirm(`「${name}」を削除します。よろしいですか？\n（content の YAML から削除し、HP と CV を作り直します。直前のファイルは .admin-backup/ に残ります）`)) return;
+    const body = { collection: tab }; if (tab === "news") body.index = original._index; else body.id = original.id;
+    const r = await api("delete", body);
+    if (r.error) { $("#result").innerHTML = `<div class="msg ng">${esc(r.error)}</div>`; return; }
+    await reload(); original = null; current = null; renderList();
+    $("#editor").innerHTML = buildMessage(r, `「${name}」を削除しました。`, {});
+  }
+  function buildMessage(r, head, item) {
+    const ok = r.ok !== false;
+    return `<div class="msg ${ok ? "ok" : "ng"}">${esc(head)}${ok ? "HP と CV を作り直しました。" + (r.pdf_ok ? "（CV の PDF も更新）" : r.pdf_ok === null ? "（この PC には TeX が無いため CV は .tex のみ更新。PDF は GitHub Actions で作られます）" : "") : "作り直しで問題が起きました。下の記録を確認してください。"}
+${item && (item.id || item.date) ? "確認する：" + checkLinks(tab, item) : ""}</div>
+      ${r.warning ? `<div class="msg ng">${esc(r.warning)}</div>` : ""}
+      <details class="log"><summary>作り直しの記録</summary><pre>${esc(r.log || "")}</pre></details>`;
+  }
+  async function reload() {
+    data = await api("data");
+    if (data.error) { document.body.insertAdjacentHTML("afterbegin", `<div class="msg ng">${esc(data.error)}</div>`); return; }
+    $("#tex-chip").textContent = data.meta.tex ? "TeX あり：CV の PDF も作成" : "TeX なし：CV は .tex のみ更新";
+    $("#open-cv").href = data.meta.cv_pdf ? "/admin/cv.pdf" : "/admin/cv-publications.tex";
+  }
+
+  document.querySelectorAll("nav.tabs button").forEach(b => b.addEventListener("click", () => {
+    tab = b.dataset.tab; original = null; current = null;
+    document.querySelectorAll("nav.tabs button").forEach(x => x.setAttribute("aria-selected", x === b ? "true" : "false"));
+    $("#q").value = ""; renderList();
+    $("#editor").innerHTML = '<div class="empty">左の一覧から選ぶか「＋ 新規追加」を押してください。</div>';
+  }));
+  $("#q").addEventListener("input", renderList);
+  $("#new").addEventListener("click", () => openItem(null));
+  $("#rebuild").addEventListener("click", async () => {
+    const r = await api("build", {});
+    $("#editor").innerHTML = buildMessage(r, "", {});
+    await reload();
+  });
+  reload().then(renderList);
+})();
+</script>
+</body>
+</html>

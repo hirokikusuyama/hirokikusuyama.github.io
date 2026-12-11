@@ -1,0 +1,87 @@
+# 画像の対応表（scripts/prepare_images.py が読みます）
+#
+#   target : サイト内の相対パス（assets/ 以下）
+#   page   : 使用ページと場所
+#   source : 素材フォルダ（既定 data/）内の元ファイル。null は元ファイル未提供
+#   size   : 元ファイルの画素数
+#   adjust : 色調補正（任意）。tone（gamma / contrast / knee / shadows / saturation）と sharpness など
+#   status : ok | provisional（現行サイトの表示画像をブラウザ画面から取り込んだ暫定版。元ファイルに差し替え推奨）
+#
+# 元ファイルを受け取ったら source を書き、python scripts/prepare_images.py を実行すると
+# target が作り直されます（または target と同じ名前・同じ比率の画像を直接置いても構いません）。
+
+- target: img/carousel/env-lighting.webp
+  page: "HOME / Projects カルーセル：PM under Environmental Lighting"
+  source: s-1104x768_v-fs_webp_f68d5338-c5a8-456b-b76a-b3b4b64c2d59.png
+  size: 1104x768
+  status: ok
+- target: img/carousel/dpm-hands.webp
+  page: "HOME / Projects カルーセル：Dynamic PM onto Hands"
+  source: CasperDPM.png
+  size: 902x662
+  status: ok
+- target: img/carousel/coded-fresnel.webp
+  page: "HOME / Projects カルーセル：Shadowless Projector with Coded Fresnel lens"
+  source: CodedLA.png
+  size: 865x578
+  status: ok
+- target: img/carousel/aperiodic-lens.webp
+  page: "HOME / Projects カルーセル：Light-field projection with Aperiodic lens array"
+  source: AperiodicLens.png
+  size: 1292x919
+  status: ok
+- target: img/carousel/multi-aperture.webp
+  page: "HOME / Projects カルーセル：Multi-aperture Integrated Shadowless Projector"
+  source: null
+  size: "1796x1234（現行サイト）。暫定版は半分の 898x617"
+  status: provisional
+- target: img/projects/coded-fresnel.webp
+  page: "/3 Projects ①：Shadowless Projector using Coded Fresnel lens"
+  source: "スクリーンショット 2026-01-21 21.22.15.png"
+  size: 1708x590
+  status: ok
+- target: img/projects/multi-aperture.webp
+  page: "/3 Projects ②：Multi-Aperture Integrated Shadowless Projector（白枠2px）"
+  source: null
+  size: "2400x888（現行サイト）"
+  status: provisional
+- target: img/projects/env-lighting.webp
+  page: "/3 Projects ③：Projection Mapping under Environmental Lighting（白枠2px）"
+  source: null
+  size: "2174x850（現行サイト）"
+  status: provisional
+- target: img/projects/aperiodic-lens.webp
+  page: "/3 Projects ④：Light-field PM with Aperiodic Lens array"
+  source: Fujimura teaser.png
+  size: 2750x1026
+  max_width: 2400
+  status: ok
+- target: img/projects/dpm-hands.webp
+  page: "/3 Projects ⑤：Dynamic Projection Mapping onto Hands"
+  source: DPMontoHands.png
+  size: 1500x594
+  status: ok
+- target: img/profile/home.jpg
+  page: "HOME プロフィール写真（正方形に切り抜き表示）"
+  source: review/source-images/home-captured.jpg   # 現行サイトの表示画像（補正前）。元写真が届いたら差し替え
+  size: "476x493（現行サイト）"
+  # 現行サイトが CSS で掛けていた補正 saturate(1.5) contrast(1.1) を画像に焼き込み（表示側の補正はなし）。
+  # 元写真に差し替える場合も source をそのファイルにして prepare_images.py を実行すれば同じ補正が入ります。
+  adjust:
+    css_filter: {saturate: 1.5, contrast: 1.1}
+  status: provisional
+- target: img/profile/profile.jpg
+  page: "/2 Profile プロフィール写真（縦長に切り抜き表示）"
+  source: null
+  size: "433x453（現行サイト）"
+  status: provisional
+- target: img/profile/photos.jpg
+  page: "/2 Profile Photos（趣味の写真の組み写真）"
+  source: null
+  size: "2400x770（現行サイト）。homepage.pptx の写真を PowerPoint で画像化したものと推定"
+  status: provisional
+- target: img/favicon.png
+  page: "全ページのファビコン（H.K.）"
+  source: null
+  size: 64x64
+  status: provisional

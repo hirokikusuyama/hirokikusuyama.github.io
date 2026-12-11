@@ -1,0 +1,96 @@
+# News（新しい順）。HOME では先頭 initial_count 件を表示し、残りは「view more」で展開。
+# text の中のリンクは [表示文字](URL)。ja: text は日本語版（/ja/）の文（省略すると英語のまま）。
+initial_count: 7
+items:
+  - date: 2026-04-01
+    text: "Joined the [Stanford Computational Imaging Lab](https://www.computationalimaging.org/) as a visiting student researcher!"
+    ja: {text: "[Stanford Computational Imaging Lab](https://www.computationalimaging.org/) に訪問学生研究員として参加しました！"}
+  - date: 2026-03-23
+    text: "Received [Honorable Mentions for Best Papers in IEEE VR 2026](https://ieeevr.org/2026/awards/conference-awards/) (co-author)"
+    award: ieeevr2026-honorable
+    ja: {text: "IEEE VR 2026 にて [Honorable Mentions for Best Papers](https://ieeevr.org/2026/awards/conference-awards/) を受賞しました（共著）"}
+  - date: 2026-03-23
+    text: "Received [IEEE Kansai Section Student Research Encouragement Award](https://www.ieee-jp.org/section/kansai/award/student.html)"
+    award: ieee-kansai-2026
+    ja: {text: "[IEEE関西支部 学生研究奨励賞](https://www.ieee-jp.org/section/kansai/award/student.html)を受賞しました"}
+  - date: 2026-03-21
+    text: "Oral presentation (journal, co-author) at [IEEE VR 2026](https://ieeevr.org/2026/program/papers/#session-1)"
+    publication: fujimura2026-tvcg
+    ja: {text: "[IEEE VR 2026](https://ieeevr.org/2026/program/papers/#session-1) にて口頭発表を行いました（論文誌，共著）"}
+  - date: 2026-03-19
+    text: "2 poster presentations at [Augmented Humans 2026](https://augmented-humans.org/)"
+    ja: {text: "[Augmented Humans 2026](https://augmented-humans.org/) にてポスター発表を2件行いました"}
+  - date: 2026-02-25
+    text: "1 journal paper has been accepted to [Optics Express](https://opg.optica.org/oe/fulltext.cfm?uri=oe-34-5-7791) !!"
+    publication: kusuyama2026-oe
+    ja: {text: "論文誌 [Optics Express](https://opg.optica.org/oe/fulltext.cfm?uri=oe-34-5-7791) に論文が1件採録されました！！"}
+  - date: 2026-01-19
+    text: "Oral presentation at [SPIE Photonics West 2026](https://doi.org/10.1117/12.3077974)"
+    publication: kusuyama2026-spie
+    ja: {text: "[SPIE Photonics West 2026](https://doi.org/10.1117/12.3077974) にて口頭発表を行いました"}
+  - date: 2025-10-27
+    text: "Adopted for [International Exchange Support (Midterm), Yazaki Foundation](https://www.yazaki-found.jp/results/2025)"
+    grant: yazaki-2026
+    ja: {text: "[矢崎科学技術振興記念財団 国際交流援助（研究発表・中期）](https://www.yazaki-found.jp/results/2025)に採択されました"}
+  - date: 2025-10-01
+    text: "Adopted for [JST ACT-X Individual Researcher](https://www.jst.go.jp/kisoken/act-x/application/2025/250918/250918act-x.pdf)"
+    grant: jst-actx
+    ja: {text: "[JST ACT-X 研究者](https://www.jst.go.jp/kisoken/act-x/application/2025/250918/250918act-x.pdf)に採択されました"}
+  - date: 2025-09-09
+    text: "Gave an invited talk in [Visual Computing 2025](https://visualcomputing.jp/vc2025/program/oral/)"
+    publication: kusuyama2025-vc-invited
+    ja: {text: "[Visual Computing 2025](https://visualcomputing.jp/vc2025/program/oral/) にて招待講演を行いました"}
+  - date: 2025-08-01
+    text: "Received [Interactive Presentation Award](https://cvim.ipsj.or.jp/MIRU2025/award.html#MIRU_Interactive_Presentation_Awards) in MIRU 2025"
+    award: miru2025-interactive
+    ja: {text: "MIRU2025 にて[MIRUインタラクティブ発表賞](https://cvim.ipsj.or.jp/MIRU2025/award.html#MIRU_Interactive_Presentation_Awards)を受賞しました"}
+  - date: 2025-04-01
+    text: "Adopted for [JSPS Research Fellowship (DC1)](https://www.jsps.go.jp/j-pd/pd_saiyoichiran.html)"
+    grant: jsps-dc1
+    ja: {text: "[日本学術振興会 特別研究員 (DC1)](https://www.jsps.go.jp/j-pd/pd_saiyoichiran.html) に採用されました"}
+  - date: 2025-04-01
+    text: "Entered Ph.D. degree at Graduate School of Engineering Science, The University of Osaka"
+    ja: {text: "大阪大学 大学院基礎工学研究科 博士後期課程に進学しました"}
+  - date: 2025-03-25
+    text: "Received M.S. degree / Graduate School of Engineering Science Outstanding Student Award, The University of Osaka"
+    award: es-outstanding-2025
+    ja: {text: "修士（工学）の学位を取得し，大阪大学大学院基礎工学研究科賞を受賞しました"}
+  - date: 2024-12-25
+    text: "Published [Report on ISMAR 2024](https://vrsj.org/report/12969/) in the VRSJ"
+    publication: vrsj-ismar2024-report
+    ja: {text: "日本バーチャルリアリティ学会 (VRSJ) に [ISMAR 2024 の学会参加報告](https://vrsj.org/report/12969/)を寄稿しました"}
+  - date: 2024-12-06
+    text: "Received [Best Student Demo in Show Award](https://asia.siggraph.org/2024/ja/for-the-press/press-releases/siggraph-asia-2024-award-winners/) in SIGGRAPH Asia 2024"
+    award: sa2024-best-demo
+    ja: {text: "SIGGRAPH Asia 2024 にて [Best Student Demo in Show Award](https://asia.siggraph.org/2024/ja/for-the-press/press-releases/siggraph-asia-2024-award-winners/) を受賞しました"}
+  - date: 2024-10-24
+    text: "Gave an oral presentation at [IEEE ISMAR 2024](https://www.ieeeismar.net/2024/)"
+    publication: kusuyama2024-tvcg
+    ja: {text: "[IEEE ISMAR 2024](https://www.ieeeismar.net/2024/) にて口頭発表を行いました"}
+  - date: 2024-03-18
+    text: "Received [Best Paper Award in IEEE VR 2024](https://ieeevr.org/2024/awards/conference-awards/) (co-author)"
+    award: ieeevr2024-best-paper
+    ja: {text: "IEEE VR 2024 にて [Best Paper Award](https://ieeevr.org/2024/awards/conference-awards/) を受賞しました（共著）"}
+  - date: 2023-06-01
+    text: "Selected Scholarship from [Yoshimura Foundation](https://www.yoshimurafoundation.org/index.html)"
+    grant: yoshimura
+    ja: {text: "[吉村財団](https://www.yoshimurafoundation.org/index.html)の奨学生に採用されました"}
+  - date: 2023-05-19
+    text: "Received [SCI'23 Student Presentation Award](https://sci23.iscie.or.jp/award/)"
+    award: sci2023-student
+    ja: {text: "第67回システム制御情報学会研究発表講演会 (SCI'23) にて[SCI学生発表賞](https://sci23.iscie.or.jp/award/)を受賞しました"}
+  - date: 2023-04-01
+    text: "Selected as student in [Humanware Innovation Program](https://www.humanware.osaka-u.ac.jp/)"
+    grant: humanware
+    ja: {text: "[ヒューマンウェアイノベーション博士課程プログラム](https://www.humanware.osaka-u.ac.jp/)の履修生に選抜されました"}
+  - date: 2023-04-01
+    text: "Entered Master degree in Graduate School of Engineering Science, The University of Osaka"
+    ja: {text: "大阪大学 大学院基礎工学研究科 博士前期課程に進学しました"}
+  - date: 2023-03-23
+    text: "Received [RSJ Excellent Student Award](https://www.rsj.or.jp/info/awards/category/ygs/) (The Robotics Society of Japan)"
+    award: rsj-2023
+    ja: {text: "[日本ロボット学会 優秀学生賞](https://www.rsj.or.jp/info/awards/category/ygs/)を受賞しました"}
+  - date: 2023-03-23
+    text: "Received B.S. degree / KUSUMOTO Award (Graduating at the top from School of Engineering Science), The University of Osaka"
+    award: kusumoto-2023
+    ja: {text: "学士（工学）の学位を取得し，楠本賞（基礎工学部 首席卒業）を受賞しました"}

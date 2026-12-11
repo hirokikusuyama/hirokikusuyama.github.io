@@ -1,0 +1,4 @@
+# 画面の撮影・比較（任意）。インストール後に  python -m playwright install chromium
+# （Chrome がある場合は各スクリプトに --channel chrome を付ければダウンロード不要）
+-r requirements.txt
+playwright>=1.40

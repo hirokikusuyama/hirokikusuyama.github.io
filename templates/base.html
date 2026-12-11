@@ -1,0 +1,55 @@
+{% from "icons.html" import icon %}
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title }}</title>
+<meta name="description" content="{{ site.description }}">
+<meta property="og:title" content="{{ title }}">
+<meta property="og:site_name" content="{{ site.og_site_name }}">
+<meta property="og:description" content="{{ site.description }}">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="{{ 'ja_JP' if lang == 'ja' else 'en_US' }}">
+<meta name="format-detection" content="telephone=no,email=no,address=no">
+{% if page != "notfound" %}
+{% for l in langs %}
+<link rel="alternate" hreflang="{{ l.code }}" href="{{ l.root }}{{ page_path }}">
+{% endfor %}
+<link rel="alternate" hreflang="x-default" href="{{ base }}{{ page_path }}">
+{% endif %}
+<link rel="icon" type="image/png" href="{{ base }}assets/{{ site.images.favicon }}">
+<link rel="apple-touch-icon" href="{{ base }}assets/{{ site.images.favicon }}">
+<link rel="stylesheet" href="{{ base }}assets/css/site.css">
+<script defer src="{{ base }}assets/js/site.js"></script>
+</head>
+<body class="page-{{ page }} lang-{{ lang }}{% block bodyclass %}{% endblock %}">
+<a class="skip" href="#content">{{ ui.skip }}</a>
+<header class="site-header">
+  <a class="site-title" href="{{ root }}1/">{{ site.header_title }}</a>
+  <nav class="site-nav" aria-label="{{ ui.main_nav }}">
+    <ul class="lang-switch" aria-label="{{ ui.language }}">
+      {% for l in langs %}
+      <li><a href="{{ l.root }}{{ page_path }}" lang="{{ l.code }}" hreflang="{{ l.code }}"
+             {% if l.code == lang %} aria-current="true"{% endif %}>{{ l.label }}</a></li>
+      {% endfor %}
+    </ul>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="{{ ui.menu }}">
+      {{ icon("menu", "nav-ic") }}{{ icon("arrow_drop_down", "nav-ic nav-caret") }}
+    </button>
+    <ul class="nav-menu" id="site-menu" hidden>
+      {% for m in site.menu %}
+      <li><a href="{% if m.get('href') %}{{ base }}{{ m.href }}{% else %}{{ root }}{{ {'home1': '1/', 'profile': '2/', 'projects': '3/', 'publications': '4/'}[m.page] }}{% endif %}"
+             {% if m.get('page') and (m.page == page or (m.page == 'home1' and page == 'home')) %} aria-current="page"{% endif %}
+             {% if m.get('href') %} target="_blank" rel="noopener"{% endif %}>{{ m.label }}</a></li>
+      {% endfor %}
+    </ul>
+  </nav>
+</header>
+<div class="header-spacer" aria-hidden="true"></div>
+<main id="content">
+{% block content %}{% endblock %}
+</main>
+<footer class="site-footer"><p>{{ site.footer }}</p></footer>
+</body>
+</html>

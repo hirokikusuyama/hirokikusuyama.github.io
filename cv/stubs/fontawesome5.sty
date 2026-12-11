@@ -1,0 +1,12 @@
+% 確認用の代用品（本物の fontawesome5 が無い環境で組版だけ確かめるため）。本番の PDF には使いません。
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{fontawesome5}[stub]
+\RequirePackage{etoolbox}
+\newcommand{\faStubBox}{\rule[-0.05em]{0.75em}{0.75em}}
+\NewDocumentCommand{\faMapMarker}{s}{\faStubBox}
+\NewDocumentCommand{\faEnvelope}{o}{\faStubBox}
+\NewDocumentCommand{\faLink}{}{\faStubBox}
+\NewDocumentCommand{\faGraduationCap}{}{\faStubBox}
+\NewDocumentCommand{\faLinkedinIn}{}{\faStubBox}
+\NewDocumentCommand{\faGithub}{}{\faStubBox}
+\NewDocumentCommand{\faExternalLink}{s}{\faStubBox}

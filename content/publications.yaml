@@ -1,0 +1,247 @@
+# 論文・発表の正本（HP と CV の両方がここから生成されます）
+#
+# 区分（journal / international / domestic / invited / misc / other）ごとのリスト。
+# HP の Publications と CV の Publications はこの区分・この順で並びます（新しい順に書く）。
+# 1項目 = 1つの掲載または発表。論文誌に載った研究の学会発表は、論文誌の項目の presented_at に記録します。
+# 別の業績どうしの関係は related で互いの id を指定します。
+# ブラウザで追加・編集・削除するには  python scripts/admin.py  （README 参照）
+#
+#   id       : 安定した一意の名前（受賞・News・Projects から参照）
+#   presented_at : 論文誌の研究を学会でも発表した場合の記録（表示はしない）
+#   date     : 年-月（HP の (2026.3) 表記と並び順の基準）
+#   authors  : 著者リスト。同等貢献は名前の後ろに * を付ける
+#   title    : HP に出す題名（domestic は日本語）
+#   venue    : HP に出す発表先
+#   details  : journal のみ。巻号・ページ・年（末尾の句点まで）
+#   url      : HP の [link] の行き先（ある場合）
+#   doi      : CV に出す DOI
+#   hp_and   : false にすると HP で最後の著者の前に "and" を付けない
+#   hp       : false にすると HP に出さない（CV のみ）
+#   ja       : 日本語版（/ja/）での上書き（title / venue / text など。英語の論文はそのままで可）
+#   cv       : CV 側の上書き。false にすると CV に出さない
+#              title / authors / venue / date / note / award を上書きできます
+#              （CV は cv/main.tex に、ここから生成した cv/generated/publications.tex が入ります）
+#
+
+journal:   # Journal Articles
+  - id: fujimura2026-tvcg
+    date: 2026-05
+    authors: [Kotaro Fujimura, Hiroki Kusuyama, Masaki Takeuchi, Daisuke Iwai]
+    title: High-Contrast Projection Mapping under Light Field Illumination with LED Display and Aperiodic Lens Array
+    venue: IEEE Transactions on Visualization and Computer Graphics (Proceedings of IEEE Conference on Virtual Reality and 3D User Interfaces)
+    details: vol. 32, no. 5, pp. 4250-4259, May 2026.
+    url: https://ieeexplore.ieee.org/document/11460235
+    doi: 10.1109/TVCG.2026.3679878
+    presented_at: "IEEE Conference on Virtual Reality and 3D User Interfaces (IEEE VR), 2026-03"   # 学会発表（HP・CV には出さない記録）
+    cv:
+      note: "[20.6% (160/775)]"
+
+  - id: kusuyama2026-oe
+    date: 2026-02
+    authors: [Hiroki Kusuyama, Tomoya Nakamura, Daisuke Iwai]
+    title: Shadowless projector using coded large-aperture Fresnel lens
+    venue: Optics Express
+    details: Vol. 34, Issue 5, pp. 7791-7808, 2026.
+    url: https://opg.optica.org/oe/fulltext.cfm?uri=oe-34-5-7791
+    doi: 10.1364/OE.587813
+    related: [kusuyama2026-spie]
+    cv:
+      venue: Optics Express, Optica Publishing Group
+
+  - id: kusuyama2024-tvcg
+    date: 2024-10
+    authors: [Hiroki Kusuyama, Yuta Kageyama, Daisuke Iwai, Kosuke Sato]
+    title: A Multi-aperture Coaxial Projector Balancing Shadow Suppression and Deblurring
+    venue: IEEE Transactions on Visualization and Computer Graphics (Proceedings of IEEE International Symposium on Mixed and Augmented Reality)
+    details: Vol. 30, No. 11, pp. 7031-7041, 2024.
+    url: https://ieeexplore.ieee.org/abstract/document/10670583
+    doi: 10.1109/TVCG.2024.3456170
+    presented_at: "IEEE International Symposium on Mixed and Augmented Reality (IEEE ISMAR), 2024-10"   # 学会発表（HP・CV には出さない記録）
+    related: [kusuyama2025-vc-invited]
+    cv:
+      note: "[15.9% (44/277)]"
+
+  - id: takeuchi2024-tvcg
+    date: 2024-03
+    authors: [Masaki Takeuchi, Hiroki Kusuyama, Daisuke Iwai, Kosuke Sato]
+    title: Projection Mapping under Environmental Lighting by Replacing Room Lights with Heterogeneous Projectors
+    venue: IEEE Transactions on Visualization and Computer Graphics (Proceedings of IEEE Conference on Virtual Reality and 3D User Interfaces)
+    details: Vol. 30, No. 5, pp. 2151-2161, 2024.
+    url: https://ieeexplore.ieee.org/abstract/document/10458352
+    doi: 10.1109/TVCG.2024.3372031
+    presented_at: "IEEE Conference on Virtual Reality and 3D User Interfaces (IEEE VR), 2024-03"   # 学会発表（HP・CV には出さない記録）
+    cv:
+      note: "[12.6% (79/627)]"
+      award: Best Paper Award (1% of Total Submission)
+
+international:   # International Conference
+  - id: nakashima2026-sa-poster
+    date: 2026-12
+    authors: [Koyo Nakashima, Shiva Sinaei, Hiroki Kusuyama, Daisuke Iwai, Tomoya Nakamura]
+    title: Direct Hologram Capture Using a Fresnel Lensless Camera for Holographic Telepresence
+    venue: ACM SIGGRAPH Conference and Exhibition on Computer Graphics and Interactive Techniques in Asia 2026 Posters (ACM SIGGRAPH Asia 2026) Posters
+    related: [nakashima2026-sci]
+    cv:
+      venue: SIGGRAPH Asia 2026
+      note: "[Poster, Referred]"
+
+  - id: yokoyama2026-ah
+    date: 2026-03
+    authors: [Yoshihiro Yokoyama*, Stephan Kingsbery*, Masaki Takeuchi, Hiroki Kusuyama, Yuto Fukui, Kohei Miura, Seiya Mori, Takashi Amesaka]
+    title: A Pilot Study for Walking Direction Guidance using Subtle Blur Effects
+    venue: Augmented Humans 2026 Poster and Demo track
+    cv:
+      venue: Augmented Humans 2026
+      note: "[Poster, Referred]"
+
+  - id: miura2026-ah
+    date: 2026-03
+    authors: [Kohei Miura, Seiya Mori, Hiroki Kusuyama, Masaki Takeuchi, Yoshihiro Yokoyama, Yuto Fukui, Takashi Amesaka]
+    title: Preliminary Study on a Real-time CSF-based Blur Filter for Unobtrusively Saliency-modulated Augmented Reality
+    venue: Augmented Humans 2026 Poster and Demo track
+    cv:
+      venue: Augmented Humans 2026
+      note: "[Poster, Referred]"
+
+  - id: kusuyama2026-spie
+    date: 2026-01
+    authors: [Hiroki Kusuyama, Tomoya Nakamura, Daisuke Iwai]
+    title: Coded aperture optimization for mitigating aberration in large-format Fresnel lens towards shadowless projection mapping
+    venue: SPIE Photonics West AR | VR | MR conference
+    url: https://doi.org/10.1117/12.3077974
+    hp_link: false   # 現行HPの業績欄にはリンクなし（News からはリンクあり）
+    related: [kusuyama2026-oe]
+    cv:
+      venue: SPIE Photonics West 2026, AR | VR | MR conference
+      note: "[Oral, Referred]"
+
+  - id: erel2024-sa-etech
+    date: 2024-12
+    authors: [Yotam Erel, Or Kozlovsky-Mordenfeld, Hiroki Kusuyama, Kohei Miura, Daisuke Iwai, Kosuke Sato, Amit H. Bermano]
+    title: "Casper DPM: Cascaded Perceptual Dynamic Projection Mapping onto Hands"
+    venue: ACM SIGGRAPH Conference and Exhibition on Computer Graphics and Interactive Techniques in Asia 2024 (ACM SIGGRAPH Asia 2024) Emerging Technologies
+    doi: 10.1145/3681755.3688952
+    cv:
+      venue: SIGGRAPH Asia 2024 Emerging Technologies
+      note: "[Demonstration, Referred]"
+      award: Best Student Demo in Show Award
+
+domestic:   # Domestic Conference
+  - id: nakashima2026-sci
+    date: 2026-05
+    authors: [中島功陽, Shiva Sinaei, 楠山弘基, 岩井大輔, 中村友哉]
+    title: レンズレスカメラを用いたホログラフィックテレプレゼンス
+    venue: 第70回システム制御情報学会研究発表講演会
+    cv:
+      authors: [Koyo Nakashima, Shiva Sinaei, Hiroki Kusuyama, Daisuke Iwai, Tomoya Nakamura]
+      title: Holographic Telepresence using Lensless Camera
+      venue: The 70th Institute of Systems, Control and Information Engineers (ISCIE)
+      note: "[Oral, Non-Referred]"
+
+  - id: kusuyama2025-miru
+    date: 2025-07
+    authors: [楠山弘基, 中村友哉, 岩井大輔]
+    title: 大型フレネルレンズを用いた影なしプロジェクタの開口符号化による投影ボケ補償
+    venue: 画像の認識・理解シンポジウム (MIRU) 2025
+    cv:
+      authors: [Hiroki Kusuyama, Tomoya Nakamura, Daisuke Iwai]
+      title: Coded Aperture Deblurring for Shadowless Projector using Large Fresnel Lens
+      venue: The 28th Meeting on Image Recognition and Understanding (MIRU2025)
+      note: "[Poster, Non-Referred]"
+
+  - id: kusuyama2024-sigmr
+    date: 2024-01
+    authors: [楠山弘基, 影山雄太, 岩井大輔, 佐藤宏介]
+    title: 大開口フレネルレンズを用いた影なし投影システムにおけるモデルベース投影ボケ補償
+    venue: 第72回複合現実感研究会(SIG-MR)
+    cv:
+      authors: [Hiroki Kusuyama, Yuta Kageyama, Daisuke Iwai, Kosuke Sato]
+      title: Model-based Deblurring for Shadowless Projector with Large-aperture Fresnel Lens
+      venue: The 72nd Special Interest Group on Mixed Reality (SIG-MR)
+      note: "[Oral, Non-Referred]"
+
+  - id: kusuyama2023-vrsj
+    date: 2023-09
+    authors: [楠山弘基, 影山雄太, 岩井大輔, 佐藤宏介]
+    title: 影抑制と焦点ボケ補償とを動的に調整可能な大開口同軸二重投影システム
+    venue: 第28回バーチャルリアリティ学会大会
+    cv:
+      authors: [Hiroki Kusuyama, Yuta Kageyama, Daisuke Iwai, Kosuke Sato]
+      title: A Large-aperture Coaxial Dual Projection System with Dynamically Adjustable Shadow Suppression and Defocus Blur Compensation
+      venue: The 28th Annual Conference of the Virtual Reality Society of Japan (VRSJ)
+      note: "[Oral, Non-Referred]"
+
+  - id: kusuyama2023-sci
+    date: 2023-05
+    authors: [楠山弘基, 影山雄太, 岩井大輔, 佐藤宏介]
+    title: 大開口同軸二重投影システムによる影抑制
+    venue: 第67回システム制御情報学会研究発表講演会
+    cv:
+      authors: [Hiroki Kusuyama, Yuta Kageyama, Daisuke Iwai, Kosuke Sato]
+      title: Shadow Suppression by Large-aperture Coaxial Dual Projection System
+      venue: The 67th Institute of Systems, Control and Information Engineers (ISCIE)
+      note: "[Oral, Non-Referred]"
+
+invited:   # Invited Talk
+  - id: kusuyama2025-vc-invited
+    date: 2025-09
+    authors: [Hiroki Kusuyama, Yuta Kageyama, Daisuke Iwai, Kosuke Sato]
+    title: A Multi-aperture Coaxial Projector Balancing Shadow Suppression and Deblurring
+    venue: Visual Computing 2025
+    related: [kusuyama2024-tvcg]
+    cv:
+      note: "[Oral]"
+
+other:   # Others
+  - id: resou-2024-signage
+    date: 2026-03
+    text: "ResOU (Press Release) ＼サイネージが、照明になる／ 狙った場所だけ照らさない照明で 明るい空間でもくっきり映るプロジェクション"
+    url: https://resou.osaka-u.ac.jp/ja/research/2026/20260319_2
+    ja:
+      text: "ResOU（プレスリリース）＼サイネージが、照明になる／ 狙った場所だけ照らさない照明で 明るい空間でもくっきり映るプロジェクション"
+    cv: false
+
+  - id: resou-2024-bright-room
+    date: 2024-03
+    text: "ResOU (Press Release) 明るい部屋での鮮明な プロジェクションマッピングを実現"
+    url: https://resou.osaka-u.ac.jp/ja/research/2024/20240315_1
+    ja:
+      text: "ResOU（プレスリリース）明るい部屋での鮮明な プロジェクションマッピングを実現"
+    cv: false
+
+  - id: vrsj-ismar2024-report
+    date: 2024-12
+    text: "日本バーチャルリアリティ学会 (VRSJ) 学会参加報告 ISMAR 2024"
+    url: https://vrsj.org/report/12969/
+    cv: false
+
+misc:   # Miscellaneous
+  - id: kusuyama2024-deepshitsukan
+    date: 2024-12
+    authors: [Hiroki Kusuyama, Daisuke Iwai, Kosuke Sato]
+    title: Shadowless Projection Mapping by Coaxial Projection of Large-aperture Fresnel Lens and Standard Projector
+    venue: Deep-Shitsukan Symposium
+    ja:
+      venue: "深奥質感シンポジウム"
+    cv:
+      note: "[Demo, Non-Referred]"
+
+  - id: kusuyama2024-shitsukan
+    date: 2024-03
+    authors: [Hiroki Kusuyama, Yuta Kageyama, Daisuke Iwai, Kosuke Sato]
+    title: Model-based Deblurring of Shadowless Projector with Large-aperture Fresnel Lens
+    venue: Shitsukan-No-Tsudoi
+    ja:
+      venue: "質感のつどい"
+    cv:
+      note: "[Poster, Non-Referred]"
+
+  - id: takeuchi2024-shitsukan
+    date: 2024-03
+    authors: [Masaki Takeuchi, Hiroki Kusuyama, Daisuke Iwai, Kosuke Sato]
+    title: Projection Mapping under Environmental Lighting by Replacing Room Lights with Heterogeneous Projectors
+    venue: Shitsukan-No-Tsudoi
+    ja:
+      venue: "質感のつどい"
+    cv:
+      note: "[Poster, Non-Referred]"

@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% from "partials.html" import publications %}
+{% block content %}
+<div class="pubs-page">
+{{ publications(pub_sections, ui, "h1") }}
+</div>
+{% endblock %}

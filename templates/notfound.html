@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="sec notfound">
+  <h1 class="sec-title">{{ ui.not_found }}</h1>
+  <p lang="ja">{{ ja_ui.not_found }}</p>
+  <p><a href="{{ base }}">{{ ui.home }}</a> / <a href="{{ base }}ja/" lang="ja">{{ ja_ui.home }}</a></p>
+</section>
+{% endblock %}

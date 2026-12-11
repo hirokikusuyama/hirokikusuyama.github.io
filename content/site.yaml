@@ -1,0 +1,230 @@
+# サイト全体の設定とプロフィール欄。
+# 文中のリンクは [表示文字](URL)、太字は **文字** で書けます。
+# 全角スペース（　）の字下げは現行サイトの見た目に合わせたものです。
+
+site_name: "HIROKI KUSUYAMA / 楠山弘基"
+og_site_name: "HIROKI KUSUYAMA / 楠山 弘基"
+description: "Hiroki KUSUYAMA (楠山 弘基) is a Ph.D student at Graduate School of Engineering Science, University of Osaka. My broad research interests include projection mapping, XR technology, CG / CV, computational imaging, holographic displays, etc.."
+header_title: "HIROKI KUSUYAMA"
+footer: "© 2024 Hiroki Kusuyama"
+
+# 業績・受賞の著者リストで下線を引く本人名（英語・日本語）
+me: ["Hiroki Kusuyama", "楠山弘基"]
+
+name_display: "Hiroki KUSUYAMA"
+email_display: "kusuyama.hiroki.7qy[at]ecs.osaka-u.ac.jp"
+social:
+  - {type: linkedin, url: "https://linkedin.com/in/hiroki-kusuyama-30ba6630a", label: LinkedIn}
+  - {type: scholar, url: "https://scholar.google.com/citations?user=KSb9hQcAAAAJ&hl=en", label: Google Scholar}
+  - {type: github, url: "https://github.com/sakpiroty", label: GitHub}
+
+# メニュー（CV は固定パス cv.pdf）
+menu:
+  - {label: HOME, page: home1}
+  - {label: Profile, page: profile}
+  - {label: Projects, page: projects}
+  - {label: Publication, page: publications}
+  - {label: CV, href: cv.pdf}
+
+# HOME のプロフィール欄（写真の右側）
+home_affiliations:
+  - "**Ph.D. student** @The Univ. of Osaka"
+  - "　Humanware Innovation Program (HWIP)"
+  - "**JSPS Research Fellow (DC1)**"
+  - "**JST ACT-X Individual Researcher**"
+
+# Profile ページのプロフィール欄（空文字は空行）
+profile_affiliations:
+  - "**Ph.D. student**"
+  - "  @ [Iwai Laboratory (XR Group)](https://www.xr.sys.es.osaka-u.ac.jp/en/)"
+  - "　Grad. Sch. of Engineering Science, Osaka Univ."
+  - ""
+  - "**JSPS Research Fellow (DC1)**"
+  - "**JST ACT-X Individual Researcher**"
+  - ""
+  - "**Humanware Innovation Program**"
+
+introduction: >-
+  I'm a Ph.D. student in the [XR Group](https://www.xr.sys.es.osaka-u.ac.jp/en/)
+  at the Graduate School of Engineering Science, the University of Osaka, advised by
+  [Prof. Daisuke Iwai](https://daisukeiwai.org/). I received both my B.E. (2023) and
+  M.E. (2025) degrees with honors from the same department. I was also a visiting
+  student researcher at
+  [Stanford Computational Imaging Lab](https://www.computationalimaging.org/)
+  in the Electrical Engineering Department, Stanford University, advised by
+  [Prof. Gordon Wetzstein](https://web.stanford.edu/~gordonwz/). My broad research
+  interests include projection mapping, XR technology, CG / CV, computational imaging,
+  holographic displays, etc. My research philosophy is to pursue system-level
+  optimization through the joint design of hardware and software.
+
+research_interests:
+  - Projection Mapping
+  - XR technology
+  - Computer Graphics / Vision
+  - Computation Imaging / Displays
+  - Holographic Displays
+  - Differentiable Rendering / Ray Tracing
+  - Generative AI
+
+hobbies:
+  - "Jazz music (mainly play alto/tenor sax & piano)"
+  - "Watching baseball games"
+
+academic_service_review:
+  - "IEEE ISMAR 2025, 2026"
+  - "IEEE VR 2026"
+  - "International Workshop on VR-HSA 2026"
+
+academic_service_volunteer:
+  - "IEEE AIXVR 2026"
+
+# 画像（assets/ からの相対パス。ファイルが無い場合は同じ比率の仮枠を表示）
+images:
+  home_photo: {src: img/profile/home.jpg, w: 476, h: 493}
+  profile_photo: {src: img/profile/profile.jpg, w: 433, h: 453}
+  photos: {src: img/profile/photos.jpg, w: 2400, h: 770, alt: "Photos"}
+  favicon: img/favicon.png
+
+page_titles:
+  home: "HOME - HIROKI KUSUYAMA / 楠山弘基"
+  profile: "PROFILE - HIROKI KUSUYAMA / 楠山弘基"
+  projects: "PROJECTS - HIROKI KUSUYAMA / 楠山弘基"
+  publications: "PUBLICATIONS - HIROKI KUSUYAMA / 楠山弘基"
+
+# 業績の表示書式（HP）。{authors} {title} {venue} {details} {date} が使えます。
+citation_formats:
+  journal: '{authors}, “{title},” {venue}, {details}'
+  international: '{authors}, “{title},” {venue}, ({date}).'
+  domestic: '{authors}, “{title}”, {venue}, ({date}).'
+  invited: '{authors}, “{title},” {venue}, ({date}).'
+  misc: '{authors}, “{title},” {venue}, ({date}).'
+
+# 見出し・ボタンなどの文言（日本語版は下の ja: labels で上書き）
+labels:
+  skip: Skip to content
+  main_nav: Main
+  menu: Menu
+  language: Language
+  profile: Profile
+  photo_alt: Hiroki Kusuyama
+  email: E-mail
+  introduction: Introduction
+  news: News
+  view_more: "view more "
+  projects: Projects
+  prev_project: Previous project
+  next_project: Next project
+  pause_slides: Pause automatic slide show
+  play_slides: Play automatic slide show
+  more_details: "More details... "
+  publications: Publications
+  awards: Awards
+  grants: Scholarships, Fellowships, Grants
+  service_review: Academic Service (Review)
+  service_volunteer: Academic Service (Student volunteer)
+  education: Education & Work Experiences
+  research_interest: Research Interest
+  hobbies: Hobbies
+  photos: Photos
+  photos_alt: "Photos of Hiroki Kusuyama: jazz performances, conferences and travel"
+  figure_suffix: " figure"
+  not_found: Page not found
+  home: HOME
+  pub_sections:
+    journal: Journal Articles
+    international: International Conference
+    domestic: Domestic Conference
+    invited: Invited Talk
+    misc: Miscellaneous
+    other: Others
+
+# ---------------------------------------------------------------------------
+# 日本語版（/ja/）。ここに書いた項目だけ英語版の値を置き換えます。
+# 他のファイルでも、各項目に ja: { … } を書くと日本語版だけその値になります。
+# 英語の論文名・英語の機関名・定訳のない専門用語は英語のままにしています。
+# ---------------------------------------------------------------------------
+ja:
+  description: "楠山 弘基（Hiroki Kusuyama）は大阪大学 大学院基礎工学研究科の博士後期課程学生です．プロジェクションマッピング，XR技術，CG / CV，コンピュテーショナルイメージング，ホログラフィックディスプレイなどを研究しています．"
+  name_display: "楠山 弘基"
+  menu:
+    - {label: ホーム}
+    - {label: プロフィール}
+    - {label: プロジェクト}
+    - {label: 業績}
+    - {label: CV（英語）}
+  home_affiliations:
+    - "**博士後期課程** @大阪大学"
+    - "　ヒューマンウェアイノベーション博士課程プログラム"
+    - "**日本学術振興会 特別研究員 (DC1)**"
+    - "**JST ACT-X 研究者**"
+  profile_affiliations:
+    - "**博士後期課程**"
+    - "  @ [岩井研究室（XRグループ）](https://www.xr.sys.es.osaka-u.ac.jp/)"
+    - "　大阪大学 大学院基礎工学研究科"
+    - ""
+    - "**日本学術振興会 特別研究員 (DC1)**"
+    - "**JST ACT-X 研究者**"
+    - ""
+    - "**ヒューマンウェアイノベーション博士課程プログラム**"
+  introduction: |-   # 日本語は行をそのままつなげます（改行は空白になりません）
+    大阪大学 大学院基礎工学研究科の[XRグループ](https://www.xr.sys.es.osaka-u.ac.jp/)に所属する博士後期課程の学生で，
+    [岩井 大輔 教授](https://daisukeiwai.org/)の指導を受けています．
+    同大学の基礎工学部・大学院基礎工学研究科で学士（2023年）・修士（2025年）を取得し，いずれも首席で卒業・修了しました．
+    また，スタンフォード大学 Electrical Engineering Department の
+    [Stanford Computational Imaging Lab](https://www.computationalimaging.org/)
+    に訪問学生研究員として滞在し，[Gordon Wetzstein 教授](https://web.stanford.edu/~gordonwz/)の指導を受けました．
+    研究の関心は，プロジェクションマッピング，XR技術，CG / CV，コンピュテーショナルイメージング，ホログラフィックディスプレイなどです．
+    ハードウェアとソフトウェアを一体で設計し，システム全体として最適化することを研究の信条としています．
+  research_interests:
+    - プロジェクションマッピング
+    - XR技術
+    - コンピュータグラフィックス / ビジョン
+    - コンピュテーショナルイメージング / ディスプレイ
+    - ホログラフィックディスプレイ
+    - 微分可能レンダリング / レイトレーシング
+    - 生成AI
+  hobbies:
+    - "ジャズ（主にアルト／テナーサックスとピアノを演奏）"
+    - "野球観戦"
+  page_titles:
+    home: "ホーム - 楠山弘基 / HIROKI KUSUYAMA"
+    profile: "プロフィール - 楠山弘基 / HIROKI KUSUYAMA"
+    projects: "プロジェクト - 楠山弘基 / HIROKI KUSUYAMA"
+    publications: "業績 - 楠山弘基 / HIROKI KUSUYAMA"
+  labels:
+    skip: 本文へスキップ
+    main_nav: メインメニュー
+    menu: メニュー
+    language: 言語
+    profile: プロフィール
+    photo_alt: 楠山 弘基
+    email: メールアドレス
+    introduction: 自己紹介
+    news: ニュース
+    view_more: "もっと見る "
+    projects: プロジェクト
+    prev_project: 前のプロジェクト
+    next_project: 次のプロジェクト
+    pause_slides: スライドの自動再生を止める
+    play_slides: スライドの自動再生を始める
+    more_details: "詳しく見る "
+    publications: 業績
+    awards: 受賞
+    grants: 奨学金・フェローシップ・研究助成
+    service_review: 学術貢献（査読）
+    service_volunteer: 学術貢献（学生ボランティア）
+    education: 学歴・職歴
+    research_interest: 研究分野
+    hobbies: 趣味
+    photos: 写真
+    photos_alt: "楠山 弘基の写真（ジャズの演奏，学会，旅行）"
+    figure_suffix: " の図"
+    not_found: ページが見つかりません
+    home: ホーム
+    pub_sections:
+      journal: 論文誌
+      international: 国際会議
+      domestic: 国内会議
+      invited: 招待講演
+      misc: その他の発表
+      other: その他

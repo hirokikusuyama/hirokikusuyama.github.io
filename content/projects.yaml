@@ -1,0 +1,125 @@
+# 研究プロジェクト
+#   Projects ページ（/3）には items の順で縦に掲載
+#   HOME のカルーセルには carousel_order の順で掲載（ループ用の複製は JS が作るので登録しない）
+#
+#   title / authors / venue / description : /3 の表示
+#   venue の **太字** は受賞名の強調
+#   carousel : HOME のカルーセルの表示名・発表先・図版
+#   links    : type は paper | github | youtube
+#   image    : /3 の大判図版。border: true で白枠 2px
+#   publications : 関連する業績 id
+#   ja       : 日本語版（/ja/）での上書き（説明文 description など。題名は英語のまま）
+
+carousel_order: [env-lighting, dpm-hands, coded-fresnel, aperiodic-lens, multi-aperture]
+
+items:
+  - id: coded-fresnel
+    title: Shadowless Projector using Coded Fresnel lens
+    authors: [Hiroki Kusuyama, Tomoya Nakamura, Daisuke Iwai]
+    venue: Optics Express, SPIE Photonics West 2026
+    links:
+      - {type: paper, url: "https://opg.optica.org/oe/fulltext.cfm?uri=oe-34-5-7791"}
+      - {type: github, url: "https://github.com/sakpiroty/Fresnellens-PSF-simulator.git"}
+    image: {src: img/projects/coded-fresnel.webp, w: 1708, h: 590}
+    description: >-
+      We apply the coded aperture approach into Fresnel lens-based shadowless projector to
+      enhance the software-based projector deblurring. We sequentially optimize the coded
+      aperture and the pre-sharpening process of the projection images. We propose a method
+      for simulating the point spread function of the shadowless projector using
+      differentiable ray tracing, and optimize the aperture in terms of not only deblurring
+      but also light transmittance and shadow suppression.
+    ja:
+      description: "フレネルレンズを用いた影なしプロジェクタに開口符号化を取り入れ，ソフトウェアによる投影ボケ補償の性能を高めます．符号化開口と投影画像の事前鮮鋭化処理を逐次的に最適化します．微分可能レイトレーシングによって影なしプロジェクタの点像分布関数（PSF）をシミュレーションする手法を提案し，ボケ補償だけでなく光の透過率と影の抑制も考慮して開口を最適化します．"
+    carousel:
+      title: Shadowless Projector with Coded Fresnel lens
+      venue: Optics Express, SPIE Photonics West 2026
+      image: {src: img/carousel/coded-fresnel.webp, w: 865, h: 578}
+    publications: [kusuyama2026-oe, kusuyama2026-spie]
+
+  - id: multi-aperture
+    title: Multi-Aperture Integrated Shadowless Projector
+    authors: [Hiroki Kusuyama, Yuta Kageyama, Daisuke Iwai, Kosuke Sato]
+    venue: IEEE TVCG, IEEE ISMAR 2024
+    links:
+      - {type: paper, url: "https://ieeexplore.ieee.org/document/10670583"}
+    image: {src: img/projects/multi-aperture.webp, w: 2400, h: 888, border: true}
+    description: >-
+      This projection system removes the cast shadow in projection mapping by realizing a
+      large-aperture (LA) projection, which collects the projection light from a wide viewing
+      angle. However, the projected results are known to be significantly degraded in the LA
+      projector. Therefore, we introduce a residual projector with a typical aperture lens
+      coaxially, projecting the residual (i.e., high-frequency) components attenuated in the
+      LA projection.
+    ja:
+      description: "広い視野角から投影光を集める大開口（LA）投影を実現することで，プロジェクションマッピングで生じる影を取り除く投影システムです．ただし，LAプロジェクタでは投影像が大きく劣化することが知られています．そこで，一般的な開口のレンズをもつ残差プロジェクタを同軸に配置し，LA投影で減衰する残差成分（高周波成分）を投影します．"
+    carousel:
+      title: Multi-aperture Integrated Shadowless Projector
+      venue: IEEE TVCG, IEEE ISMAR 2024
+      image: {src: img/carousel/multi-aperture.webp, w: 1796, h: 1234}
+    publications: [kusuyama2024-tvcg]
+
+  - id: env-lighting
+    title: Projection Mapping under Environmental Lighting
+    authors: [Masaki Takeuchi, Hiroki Kusuyama, Daisuke Iwai, Kosuke Sato]
+    venue: "IEEE TVCG, IEEE VR 2024 (**Best Journal Paper**)"
+    links:
+      - {type: paper, url: "https://ieeexplore.ieee.org/abstract/document/10458352"}
+      - {type: youtube, url: "https://youtu.be/qEutemEzs10?si=1f77MRoZymPRklEm"}
+    image: {src: img/projects/env-lighting.webp, w: 2174, h: 850, border: true}
+    description: >-
+      Projection Mapping typically requires a dark environment to achieve high-contrast
+      projections, limiting its practicality. This project overcome the limitation by
+      replacing conventional room lighting with heterogeneous projectors. These projectors
+      replicate environmental lighting by selectively illuminating the scene, excluding the
+      projection target.
+    ja:
+      description: "プロジェクションマッピングは高コントラストな投影のために暗い環境を必要とすることが多く，実用性が限られていました．本プロジェクトでは，通常の室内照明を異種のプロジェクタ群で置き換えることでこの制約を克服します．これらのプロジェクタは投影対象を除いてシーンを選択的に照らし，環境照明を再現します．"
+    carousel:
+      title: PM under Environmental Lighting
+      venue: IEEE TVCG, IEEE VR 2024 (Best Journal Paper)
+      image: {src: img/carousel/env-lighting.webp, w: 1104, h: 768}
+    publications: [takeuchi2024-tvcg]
+
+  - id: aperiodic-lens
+    title: Light-field PM with Aperiodic Lens array
+    authors: [Kotaro Fujimura, Hiroki Kusuyama, Masaki Takeuchi, Daisuke Iwai]
+    venue: IEEE TVCG, IEEE VR 2026
+    links:
+      - {type: paper, url: "https://arxiv.org/abs/2603.11573"}
+    image: {src: img/projects/aperiodic-lens.webp, w: 2750, h: 1026}
+    description: >-
+      To overcome the “dark-room constraint” in PM, we propose a target-excluding lighting
+      method that selectively illuminates the surrounding environment while avoiding the PM
+      target. Our system achieves light-field illumination by combining an LED display panel
+      with an optimized aperiodic lens array. We also introduce a computational technique for
+      optimizing aperiodic lens placement to suppress undesired dark spots caused by
+      crosstalk, and efficient methods for computing LED luminance patterns that enable
+      dynamic PM.
+    ja:
+      description: "プロジェクションマッピングにおける「暗室の制約」を克服するため，投影対象を避けながら周囲の環境だけを選択的に照らす照明手法を提案します．LEDディスプレイパネルと最適化した非周期レンズアレイを組み合わせて，ライトフィールド照明を実現します．さらに，クロストークによる不要な暗部を抑える非周期レンズ配置の最適化手法と，動的なプロジェクションマッピングを可能にするLED輝度パターンの効率的な計算手法も導入します．"
+    carousel:
+      title: Light-field projection with Aperiodic lens array
+      venue: IEEE TVCG, IEEE VR 2026
+      image: {src: img/carousel/aperiodic-lens.webp, w: 1292, h: 919}
+    publications: [fujimura2026-tvcg]
+
+  - id: dpm-hands
+    title: Dynamic Projection Mapping onto Hands
+    authors: [Yotam Erel, Or Kozlovsky-Mordenfeld, Hiroki Kusuyama, Kohei Miura, Daisuke Iwai, Kosuke Sato, Amit H. Bermano]
+    venue: "SIGGRAPH Asia 2024 E-Tech (**Best Student Demo in Show**)"
+    links:
+      - {type: paper, url: "https://dl.acm.org/doi/10.1145/3681755.3688952"}
+    image: {src: img/projects/dpm-hands.webp, w: 1500, h: 594}
+    description: >-
+      We present a technique for dynamically projecting 3D content onto human hands with
+      short perceived motion-to-photon latency. We combine a slower 3D coarse estimation of
+      the hand pose with high speed 2D correction steps which improve the alignment of the
+      projection to the hands, increase the projected surface area, and reduce perceived
+      latency.
+    ja:
+      description: "知覚される motion-to-photon 遅延の短い，人の手への3Dコンテンツの動的投影手法です．低速な3Dの手の姿勢の粗い推定と，高速な2Dの補正ステップを組み合わせることで，手に対する投影の位置合わせを改善し，投影できる面積を広げ，知覚される遅延を低減します．"
+    carousel:
+      title: Dynamic PM onto Hands
+      venue: SIGGRAPH Asia 2024 (Best Student Demo)
+      image: {src: img/carousel/dpm-hands.webp, w: 902, h: 662}
+    publications: [erel2024-sa-etech]

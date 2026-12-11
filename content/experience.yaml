@@ -1,0 +1,117 @@
+# 経歴（HOME と Profile の「Education & Work Experiences」表、CV の Education / Working Experience）
+#
+#   label     : HP の表の右列（ja: {label: …} で日本語版の表記）
+#   start/end : 年-月（end: present で Present）
+#   hp        : false で HP の表に出さない
+#   cv        : CV での扱い。section: education | work、false で CV に出さない
+#               work は position / company / location / summary、education は institution / degree / highlights
+#               （**文字** は太字。CV の並びは開始年月の新しい順、同じ月はこの記載順）
+#
+# 表の並び順はこのファイルの記載順です。
+
+items:
+  - id: stanford-visit
+    label: Visiting student researcher, Stanford Univ.
+    start: 2026-04
+    end: 2026-09
+    ja:
+      label: "スタンフォード大学 訪問学生研究員"
+    cv:
+      section: work
+      position: Visiting Student Researcher
+      company: Stanford Computational Imaging Lab, Stanford University
+      location: Stanford, CA, U.S.
+      summary: Large-scale Direct-view Holographic displays
+
+  - id: jst-actx-researcher
+    label: JST ACT-X Individual Researcher
+    start: 2025-10
+    end: present
+    grant: jst-actx
+    ja:
+      label: "JST ACT-X 研究者"
+    cv:
+      section: work
+      position: JST ACT-X Individual Researcher
+      company: Japan Science and Technology Agency
+      location: Osaka, Japan
+      summary: "Research Title: Pro × Cam × AI Collaboration for High-Speed Dynamic Projection Mapping towards Perceptual Realism"
+
+  - id: jsps-dc1-fellow
+    label: JSPS Research Fellow (DC1)
+    start: 2025-04
+    end: present
+    grant: jsps-dc1
+    ja:
+      label: "日本学術振興会 特別研究員 (DC1)"
+    cv:
+      section: work
+      position: JSPS Research Fellow (DC1)
+      company: Japan Society for the Promotion of Science
+      location: Osaka, Japan
+      summary: "Research Title: Spatial Computing for Living Room by Simultaneous Control of Multiple Projectors Integrated with Different Apertures"
+
+  - id: phd
+    label: Ph.D. student, Engineering Science, Osaka Univ.
+    start: 2025-04
+    end: present
+    ja:
+      label: "大阪大学 大学院基礎工学研究科 博士後期課程"
+    cv:
+      section: education
+      institution: Graduate School of Engineering Science, The University of Osaka, Japan
+      degree: Ph.D. in Engineering
+      highlights:
+        - "Minor Course: Humanware Innovation Program, Program for Leading Graduate Schools"
+        - "Supervisor: Tomoya Nakamura, Daisuke Iwai"
+
+  - id: humanware-program
+    label: Humanware Innovation Program, Osaka Univ.
+    start: 2023-04
+    end: present
+    ja:
+      label: "大阪大学 ヒューマンウェアイノベーション博士課程プログラム"
+    cv: false   # CVでは Ph.D. の Minor Course として記載
+
+  - id: ta
+    label: Teaching Assistant, Osaka Univ.
+    start: 2023-04
+    end: 2025-08
+    ja:
+      label: "大阪大学 ティーチング・アシスタント"
+    cv:
+      section: work
+      position: Teaching Assistant
+      company: The University of Osaka
+      location: Osaka, Japan
+      summary: Introductory Programming of C language and Python
+
+  - id: master
+    label: M.E. degree, Engineering Science, Osaka Univ.
+    start: 2023-04
+    end: 2025-03
+    ja:
+      label: "大阪大学 大学院基礎工学研究科 博士前期課程 修了"
+    cv:
+      section: education
+      institution: Graduate School of Engineering Science, The University of Osaka, Japan
+      degree: Master of Engineering
+      highlights:
+        - "GPA: 3.6/4.0 **(Graduating at the top of the school)**"
+        - "Keywords: Projection Mapping, XR/MR/AR display technologies, Differentiable Optical Simulation, Computer Graphics, Optical Engineering"
+        - "Supervisors: Daisuke Iwai, Kosuke Sato"
+
+  - id: bachelor
+    label: B.E. degree, Engineering Science, Osaka Univ.
+    start: 2019-04
+    end: 2023-03
+    ja:
+      label: "大阪大学 基礎工学部 卒業"
+    cv:
+      section: education
+      institution: School of Engineering Science, The University of Osaka, Japan
+      degree: Bachelor of Engineering
+      highlights:
+        - "GPA: 3.7/4.0 **(Graduating at the top of the school)**"
+        - "Keywords: Image Processing, Signal Processing, Artificial Intelligence, Robotics"
+        - "Supervisors: Daisuke Iwai, Kosuke Sato"
