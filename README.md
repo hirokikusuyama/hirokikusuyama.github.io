@@ -1,7 +1,6 @@
 # 個人HP （Hiroki Kusuyama / 楠山弘基）
 
-<https://hirokikusuyama.github.io/> の内容・操作を、
-`content/*.yaml` のデータから生成する静的サイトです。論文・受賞・経歴などは HP と CV が同じデータを参照します。
+<https://hirokikusuyama.github.io/> の内容・操作を、`content/*.yaml` のデータから生成する静的サイトです。論文・受賞・経歴などは HP と CV が同じデータを参照します。
 英語版（`/`）と日本語版（`/ja/`）を同じデータから作り、ヘッダーの **JA / EN** で同じページの他言語版に移れます。
 
 ## 構成

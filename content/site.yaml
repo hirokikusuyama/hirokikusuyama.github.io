@@ -146,11 +146,11 @@ ja:
   description: "楠山 弘基（Hiroki Kusuyama）は大阪大学 大学院基礎工学研究科の博士後期課程学生です．プロジェクションマッピング，XR技術，CG / CV，コンピュテーショナルイメージング，ホログラフィックディスプレイなどを研究しています．"
   name_display: "楠山 弘基"
   menu:
-    - {label: ホーム}
-    - {label: プロフィール}
-    - {label: プロジェクト}
-    - {label: 業績}
-    - {label: CV（英語）}
+    - {label: Home}
+    - {label: Profile}
+    - {label: Projects}
+    - {label: Publication}
+    - {label: CV}
   home_affiliations:
     - "**博士後期課程** @大阪大学 岩井研究室"
     - "　ヒューマンウェアイノベーション博士課程プログラム"

@@ -29,7 +29,7 @@ items:
       differentiable ray tracing, and optimize the aperture in terms of not only deblurring
       but also light transmittance and shadow suppression.
     ja:
-      description: "フレネルレンズを用いた影なしプロジェクタに開口符号化を取り入れ，ソフトウェアによる投影ボケ補償の性能を高めます．符号化開口と投影画像の事前鮮鋭化処理を逐次的に最適化します．微分可能レイトレーシングによって影なしプロジェクタの点像分布関数（PSF）をシミュレーションする手法を提案し，ボケ補償だけでなく光の透過率と影の抑制も考慮して開口を最適化します．"
+      description: "フレネルレンズを用いた影なしプロジェクタに符号化開口を取り入れ，逆フィルタリングによる投影ボケ補償の性能を高めます．ここでは符号化開口と投影画像の事前鮮鋭化処理を逐次的に最適化しています．微分可能レイトレーシングによって影なしプロジェクタの点像分布関数（PSF）をシミュレーションする手法を提案し，ボケ補償だけでなく光の透過率と影の抑制も考慮して開口を最適化します．"
     carousel:
       title: Shadowless Projector with Coded Fresnel lens
       venue: Optics Express, SPIE Photonics West 2026
@@ -51,7 +51,7 @@ items:
       coaxially, projecting the residual (i.e., high-frequency) components attenuated in the
       LA projection.
     ja:
-      description: "広い視野角から投影光を集める大開口（LA）投影を実現することで，プロジェクションマッピングで生じる影を取り除く投影システムです．ただし，LAプロジェクタでは投影像が大きく劣化することが知られています．そこで，一般的な開口のレンズをもつ残差プロジェクタを同軸に配置し，LA投影で減衰する残差成分（高周波成分）を投影します．"
+      description: "広い角度から投影光を集める大開口投影を実現することで，プロジェクションマッピングで生じる影を取り除く投影システムです．ただし，大開口プロジェクタでは投影像が大きく劣化することが知られています．そこで，一般的な開口のレンズを備えた残差プロジェクタを同軸に配置し，大開口投影で減衰する残差（高周波）成分を補償投影します．"
     carousel:
       title: Multi-aperture Integrated Shadowless Projector
       venue: IEEE TVCG, IEEE ISMAR 2024
@@ -73,7 +73,7 @@ items:
       replicate environmental lighting by selectively illuminating the scene, excluding the
       projection target.
     ja:
-      description: "プロジェクションマッピングは高コントラストな投影のために暗い環境を必要とすることが多く，実用性が限られていました．本プロジェクトでは，通常の室内照明を異種のプロジェクタ群で置き換えることでこの制約を克服します．これらのプロジェクタは投影対象を除いてシーンを選択的に照らし，環境照明を再現します．"
+      description: "プロジェクションマッピングは高コントラストな投影のために暗い環境を必要とすることが多く，実用性が限られていました．本プロジェクトでは，通常の室内照明を複数台のプロジェクタで置き換えることでこの制約を克服します．これらのプロジェクタは投影対象に環境光が重畳しないように室内空間を選択的に照らしながら，環境照明を再現します．"
     carousel:
       title: PM under Environmental Lighting
       venue: IEEE TVCG, IEEE VR 2024 (Best Journal Paper)
@@ -96,7 +96,7 @@ items:
       crosstalk, and efficient methods for computing LED luminance patterns that enable
       dynamic PM.
     ja:
-      description: "プロジェクションマッピングにおける「暗室の制約」を克服するため，投影対象を避けながら周囲の環境だけを選択的に照らす照明手法を提案します．LEDディスプレイパネルと最適化した非周期レンズアレイを組み合わせて，ライトフィールド照明を実現します．さらに，クロストークによる不要な暗部を抑える非周期レンズ配置の最適化手法と，動的なプロジェクションマッピングを可能にするLED輝度パターンの効率的な計算手法も導入します．"
+      description: "プロジェクタと照明機器の中間的な光源デバイスとして，LEDディスプレイパネルと最適化した非周期レンズアレイを組み合わせたライトフィールド照明を実現します．クロストークによる意図しない暗部領域を提言するための非周期レンズ配置の最適化手法と，動的なプロジェクションマッピングを可能にするLED輝度パターンの効率的な計算手法を導入します．"
     carousel:
       title: Light-field projection with Aperiodic lens array
       venue: IEEE TVCG, IEEE VR 2026
