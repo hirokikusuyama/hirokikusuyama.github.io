@@ -38,6 +38,10 @@
   .group-h { padding: 6px 12px; background: #f6f7fa; font-size: 12px; font-weight: 700; color: var(--muted); border-bottom: 1px solid #eef0f4; position: sticky; top: 0; }
   .badge { font-size: 11px; padding: 0 6px; border-radius: 8px; background: #eef0f4; color: #475467; }
   .badge.off { background: #fff1f0; color: var(--ng); }
+  .badge.draft { background: #fff4e0; color: #b54708; font-weight: 700; }
+  nav.tabs .count { margin-left: 4px; font-size: 11px; padding: 0 6px; border-radius: 8px; background: #fff4e0; color: #b54708; font-weight: 700; }
+  .draft-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 12px; padding: 8px 10px; border-radius: 6px; background: #fff8ec; border: 1px solid #fedf89; color: #93370d; font-size: 13px; }
+  .draft-status { font-size: 12px; color: var(--muted); }
   .editor { padding: 14px 16px; }
   .editor h2 { font-size: 15px; margin: 0 0 10px; }
   .grid { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 8px 12px; align-items: start; }
@@ -98,6 +102,51 @@
   const KIND_LABEL = { journal: "Journal Articles（論文誌）", international: "International Conference（国際会議）", domestic: "Domestic Conference（国内発表）", invited: "Invited Talk（招待講演）", misc: "Miscellaneous", other: "Others（報道など・HPのみ）" };
   const TAB_LABEL = { publications: "業績", awards: "受賞", news: "News", grants: "助成・奨学金", experience: "経歴" };
   let data = null, tab = "publications", current = null, original = null, idTouched = false, previewTimer = null;
+  let baseline = "", restored = null, stashTimer = null, lastStash = null;
+
+  // ---------- 一時保存（下書き） ----------
+  // 編集中の内容はこのブラウザに自動で一時保存されます。他の項目やタブを開いても、
+  // 画面を閉じても残り、元の項目を開くと続きから編集できます。「保存して HP・CV に反映」か
+  // 「下書きを破棄」で消えます。YAML のファイルは「保存」を押すまで変わりません。
+  const DRAFT_KEY = "hp-admin-drafts-v1";
+  let drafts = {};
+  try { drafts = JSON.parse(localStorage.getItem(DRAFT_KEY) || "{}") || {}; } catch (e) { drafts = {}; }
+  function persistDrafts() { try { localStorage.setItem(DRAFT_KEY, JSON.stringify(drafts)); } catch (e) { /* 保存できない環境では画面を開いている間だけ保持 */ } }
+  const strip = o => { const c = JSON.parse(JSON.stringify(o)); delete c._index; return c; };
+  function draftKey(t, orig) {
+    if (!orig) return t + ":new";
+    return t === "news" ? t + ":" + orig.date + "|" + orig.text : t + ":" + orig.id;
+  }
+  const isDirty = () => !!current && JSON.stringify(strip(current)) !== baseline;
+  function stashNow() {
+    clearTimeout(stashTimer); stashTimer = null;
+    if (!current) return;
+    const k = draftKey(tab, original);
+    if (isDirty()) {
+      drafts[k] = { tab, current: strip(current), idTouched, at: Date.now(), base: original ? strip(original) : null, title: label(tab, current) || "（無題）" };
+      lastStash = drafts[k].at;
+    } else if (drafts[k]) {
+      delete drafts[k]; lastStash = null;
+    }
+    persistDrafts(); showDraftStatus(); renderTabCounts(); renderList();
+  }
+  function scheduleStash() { clearTimeout(stashTimer); stashTimer = setTimeout(stashNow, 400); }
+  function dropDraft(t, orig) { delete drafts[draftKey(t, orig)]; persistDrafts(); renderTabCounts(); }
+  const hhmm = t => new Date(t).toLocaleTimeString("ja-JP", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+  function showDraftStatus(msg) {
+    const el = $("#draft-status"); if (!el) return;
+    const d = drafts[draftKey(tab, original)];
+    el.textContent = msg || (d ? `一時保存済み（${hhmm(d.at)}）。他の項目を開いても残ります。` : "");
+  }
+  function renderTabCounts() {
+    document.querySelectorAll("nav.tabs button").forEach(b => {
+      const n = Object.values(drafts).filter(d => d.tab === b.dataset.tab).length;
+      let c = b.querySelector(".count");
+      if (!n) { if (c) c.remove(); return; }
+      if (!c) { c = document.createElement("span"); c.className = "count"; b.appendChild(c); }
+      c.textContent = "下書き " + n;
+    });
+  }
 
   const $ = (s, el) => (el || document).querySelector(s);
   const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -215,6 +264,7 @@
         const badges = [];
         if (it.hp === false) badges.push('<span class="badge off">HP なし</span>');
         if (it.cv === false) badges.push('<span class="badge off">CV なし</span>');
+        if (drafts[draftKey(tab, it)]) badges.push('<span class="badge draft">編集中</span>');
         b.innerHTML = '<span class="meta">' + esc(it.date || it.start || "") + (it.id ? " · " + esc(it.id) : "") + " " + badges.join(" ") + '</span><span class="title">' + esc(label(tab, it)) + "</span>";
         if (original && keyOf(tab, original) === keyOf(tab, it)) b.setAttribute("aria-current", "true");
         b.addEventListener("click", () => openItem(it));
@@ -222,6 +272,22 @@
       });
     });
     if (!rows.length) ul.innerHTML = '<li class="empty">該当する項目がありません</li>';
+    // 新規追加の下書きと、元の項目が見つからない下書き（id を変えて保存した後など）を先頭に出す
+    const known = new Set((data[tab] || []).map(it => draftKey(tab, it)));
+    const loose = Object.entries(drafts).filter(([k, d]) => d.tab === tab && !known.has(k));
+    if (loose.length) {
+      const frag = document.createDocumentFragment();
+      const h = document.createElement("li"); h.className = "group-h"; h.textContent = "一時保存中（まだ YAML に入っていない内容）"; frag.appendChild(h);
+      loose.forEach(([k, d]) => {
+        const li = document.createElement("li"), b = document.createElement("button"); b.type = "button";
+        const what = k.endsWith(":new") ? "新規" : "元の項目が見つかりません";
+        b.innerHTML = `<span class="meta">${esc(what)} · ${esc(hhmm(d.at))} <span class="badge draft">下書き</span></span><span class="title">${esc(d.title)}</span>`;
+        if (!original && current && k === draftKey(tab, null)) b.setAttribute("aria-current", "true");
+        b.addEventListener("click", () => k.endsWith(":new") ? openItem(null) : openLoose(k));
+        li.appendChild(b); frag.appendChild(li);
+      });
+      ul.insertBefore(frag, ul.firstChild);
+    }
   }
 
   // ---------- 編集 ----------
@@ -232,16 +298,37 @@
     if (tab === "grants") return { id: "", name: "", org: "", start: ymNow() };
     return { id: "", label: "", start: ymNow(), cv: { section: "work", position: "", company: "", location: "" } };
   }
-  async function openItem(it) {
-    original = it ? clone(it) : null;
-    current = it ? clone(it) : blank();
-    idTouched = !!it;
+  async function freshState(it) {
+    const st = it ? clone(it) : blank();
     if (tab === "grants" || tab === "experience") {
-      const src = clone(current); delete src._index;
+      const src = clone(st); delete src._index;
       const r = await api("to-yaml", { collection: tab, item: src });
-      current.__yaml = r.yaml || "";
+      st.__yaml = r.yaml || "";
+    }
+    return st;
+  }
+  async function openItem(it, opts) {
+    if (stashTimer) stashNow();
+    original = it ? clone(it) : null;
+    const fresh = await freshState(it);
+    baseline = JSON.stringify(strip(fresh));
+    const d = !(opts && opts.discard) && drafts[draftKey(tab, original)];
+    if (d) {
+      current = clone(d.current);
+      if (original && original._index != null) current._index = original._index;
+      idTouched = d.idTouched; restored = d;
+    } else {
+      current = fresh; idTouched = !!it; restored = null;
     }
     renderEditor(); renderList();
+  }
+  async function openLoose(k) {  // 元の項目が見つからない下書きは「新規」として開く
+    if (stashTimer) stashNow();
+    const d = drafts[k]; delete drafts[k];
+    original = null; baseline = JSON.stringify(strip(await freshState(null)));
+    current = clone(d.current); idTouched = true; restored = d;
+    drafts[draftKey(tab, null)] = d; persistDrafts();
+    renderEditor(); renderList(); renderTabCounts();
   }
   function control(f, it) {
     const id = "f-" + f.key.replace(/\./g, "-");
@@ -270,13 +357,21 @@
     const ed = $("#editor"), it = current, isNew = !original;
     const title = (isNew ? "新規追加：" : "編集：") + TAB_LABEL[tab];
     const flat = FIELDS[tab].filter(f => !f.group), groups = FIELDS[tab].filter(f => f.group);
-    ed.innerHTML = `<h2>${title}</h2>
+    let bar = "";
+    if (restored) {
+      const changed = restored.base && original && JSON.stringify(restored.base) !== JSON.stringify(strip(original));
+      bar = `<div class="draft-bar"><span>${hhmm(restored.at)} に一時保存した編集内容から続けています。${changed ? "<br>※ その後、元の項目が別の操作で更新されています。内容を見比べてから保存してください。" : ""}</span>
+        <span class="spacer" style="flex:1"></span><button class="btn small" type="button" id="discard">下書きを破棄して元に戻す</button></div>`;
+    }
+    ed.innerHTML = `<h2>${title}</h2>${bar}
       <form id="form" novalidate>
         <div class="grid">${fieldsHtml(flat, it)}</div>
         ${fieldsHtml(groups, it)}
         <div class="actions">
           <button class="btn primary" type="submit">保存して HP・CV に反映</button>
+          <button class="btn" type="button" id="stash" title="このブラウザに一時保存します（YAML は変わりません）">一時保存</button>
           ${tab === "publications" ? '<button class="btn" type="button" id="fill-test">テスト用の値を入れる</button>' : ""}
+          <span class="draft-status" id="draft-status"></span>
           <span class="spacer"></span>
           ${isNew ? "" : '<button class="btn danger" type="button" id="del">削除</button>'}
         </div>
@@ -289,11 +384,19 @@
     form.addEventListener("submit", e => { e.preventDefault(); save(); });
     if ($("#del")) $("#del").addEventListener("click", del);
     if ($("#fill-test")) $("#fill-test").addEventListener("click", fillTest);
+    $("#stash").addEventListener("click", () => { stashNow(); if (!drafts[draftKey(tab, original)]) showDraftStatus("変更がないため一時保存するものはありません。"); });
+    if ($("#discard")) $("#discard").addEventListener("click", () => {
+      if (!confirm("一時保存した編集内容を破棄して、保存済みの内容に戻します。よろしいですか？")) return;
+      dropDraft(tab, original); restored = null;
+      const it = original ? (tab === "news" ? data.news.find(n => n._index === original._index) : data[tab].find(x => x.id === original.id)) : null;
+      openItem(it || null, { discard: true });
+    });
+    showDraftStatus();
     schedulePreview();
   }
   function onInput(e) {
     const el = e.target, key = el.dataset.key; if (!key) return;
-    if (key === "__yaml") { current.__yaml = el.value; return; }
+    if (key === "__yaml") { current.__yaml = el.value; scheduleStash(); return; }
     if (el.dataset.type === "bool") set(current, key, el.checked ? undefined : false);
     else if (el.dataset.type === "cvbool") current.cv = el.checked ? (current.cv && current.cv !== false ? current.cv : {}) : false;
     else if (el.dataset.type === "lines") set(current, key, splitNames(el.value));
@@ -301,6 +404,7 @@
     if (key === "id") idTouched = true;
     if (!original && !idTouched && tab === "publications" && ["authors", "date", "venue", "kind"].includes(key)) suggestId();
     if (!original && !idTouched && tab === "awards" && ["title", "date"].includes(key)) suggestAwardId();
+    scheduleStash();
     schedulePreview();
   }
   const slug = s => (s || "").normalize("NFKD").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -325,7 +429,7 @@
     const stamp = new Date().toISOString().replace(/[-:T]/g, "").slice(0, 12);
     current = { kind: "international", id: "test-" + stamp, date: ymNow(), authors: [data.meta.me[0] || "Hiroki Kusuyama", "Daisuke Iwai"],
       title: "TEST ENTRY for synchronization check (please delete)", venue: "Test Conference " + new Date().getFullYear(), cv: { note: "[Test]" } };
-    idTouched = true; renderEditor('<div class="msg ok">テスト用の値を入れました。「保存」すると HOME・Publication・CV に反映され、確認後にこの画面から削除できます。</div>');
+    idTouched = true; scheduleStash(); renderEditor('<div class="msg ok">テスト用の値を入れました。「保存」すると HOME・Publication・CV に反映され、確認後にこの画面から削除できます。</div>');
   }
   function schedulePreview() {
     clearTimeout(previewTimer);
@@ -368,12 +472,15 @@
     $("#result").innerHTML = '<div class="msg">保存して作り直しています…</div>';
     const body = { collection: tab, item };
     if (original) { if (tab === "news") body.original_index = original._index; else body.original_id = original.id; }
+    clearTimeout(stashTimer); stashTimer = null;
     const r = await api("save", body);
-    if (r.error) { $("#result").innerHTML = `<div class="msg ng">${esc(r.error)}</div>`; return; }
+    if (r.error) { stashNow(); $("#result").innerHTML = `<div class="msg ng">${esc(r.error)}</div>`; return; }
+    dropDraft(tab, original); restored = null;
     await reload();
     const saved = tab === "news" ? data.news.find(n => n.date === item.date && n.text === item.text) : data[tab].find(x => x.id === item.id);
     original = saved ? clone(saved) : null; current = saved ? clone(saved) : current;
     if (tab === "grants" || tab === "experience") { const y = await api("to-yaml", { collection: tab, item: (({ _index, ...o }) => o)(current) }); current.__yaml = y.yaml; }
+    baseline = JSON.stringify(strip(current));
     renderList();
     renderEditor(buildMessage(r, "保存しました。", item));
   }
@@ -383,6 +490,7 @@
     const body = { collection: tab }; if (tab === "news") body.index = original._index; else body.id = original.id;
     const r = await api("delete", body);
     if (r.error) { $("#result").innerHTML = `<div class="msg ng">${esc(r.error)}</div>`; return; }
+    clearTimeout(stashTimer); stashTimer = null; dropDraft(tab, original); restored = null;
     await reload(); original = null; current = null; renderList();
     $("#editor").innerHTML = buildMessage(r, `「${name}」を削除しました。`, {});
   }
@@ -401,7 +509,8 @@ ${item && (item.id || item.date) ? "確認する：" + checkLinks(tab, item) : "
   }
 
   document.querySelectorAll("nav.tabs button").forEach(b => b.addEventListener("click", () => {
-    tab = b.dataset.tab; original = null; current = null;
+    if (stashTimer) stashNow();
+    tab = b.dataset.tab; original = null; current = null; restored = null;
     document.querySelectorAll("nav.tabs button").forEach(x => x.setAttribute("aria-selected", x === b ? "true" : "false"));
     $("#q").value = ""; renderList();
     $("#editor").innerHTML = '<div class="empty">左の一覧から選ぶか「＋ 新規追加」を押してください。</div>';
@@ -409,11 +518,13 @@ ${item && (item.id || item.date) ? "確認する：" + checkLinks(tab, item) : "
   $("#q").addEventListener("input", renderList);
   $("#new").addEventListener("click", () => openItem(null));
   $("#rebuild").addEventListener("click", async () => {
+    if (stashTimer) stashNow();
     const r = await api("build", {});
     $("#editor").innerHTML = buildMessage(r, "", {});
     await reload();
   });
-  reload().then(renderList);
+  window.addEventListener("pagehide", () => { if (stashTimer) stashNow(); });
+  reload().then(() => { renderList(); renderTabCounts(); });
 })();
 </script>
 </body>

@@ -17,7 +17,7 @@ content/            ← 普段編集するのはここ（YAML）
   projects.yaml       研究プロジェクト（/3 と HOME のカルーセル）
 templates/          HTML の雛形（Jinja2）
 assets/             CSS・JS・フォント・画像・暫定 CV（cv/cv.pdf）
-fonts/zen-maru-gothic/  日本語フォントの元ファイル（ビルド時に使う文字だけの woff2 を作ります）
+fonts/zen-kaku-gothic-new/  日本語フォントの元ファイル（ビルド時に使う文字だけの woff2 を作ります）
   img/SOURCES.yaml    画像の対応表（元ファイル・使用箇所・未提供の有無）
 scripts/
   build_site.py       データ → HP（_site/ に出力）
@@ -63,6 +63,7 @@ python scripts/admin.py            # ブラウザで http://localhost:8001/admin
 
 - タブ：業績（論文・発表）／受賞／News／助成・奨学金／経歴
 - 「＋ 新規追加」→ 入力 →「保存して HP・CV に反映」。入力中は HP と CV（LaTeX）での表示をプレビューします
+- **一時保存**：入力中の内容はこのブラウザに自動で一時保存されます（「一時保存」ボタンでも可）。他の項目やタブを開いて確認してから戻ると続きから編集でき、画面を閉じても残ります。一覧とタブには「編集中」「下書き」の印が付きます。`content/*.yaml` は「保存して HP・CV に反映」を押すまで変わりません。不要になった下書きは「下書きを破棄して元に戻す」で消せます
 - 保存すると `content/*.yaml` を書き換え（コメント・並びは保持、新しい項目は日付順の位置に入る）、HP と CV を作り直します
 - 保存前に id の重複・参照切れ・日付を確認し、問題があれば保存しません。他から参照されている項目（受賞の対象論文など）は削除できません
 - 書き換え前のファイルは `.admin-backup/` に残ります（Git 対象外）。この画面は自分の PC の中だけで動き、公開サイトには含まれません
@@ -110,7 +111,7 @@ python scripts/build_cv.py         # CV の Publications にも反映（PDF は 
   経歴は `ja: {label: …}`、Projects は `ja: {description: …}`。見出しやボタンの文言・自己紹介などは `site.yaml` の末尾の `ja:` にあります。
 - 英語の論文・英語の機関名・定訳のない専門用語は英語のままにしています。
 - 管理画面にも「日本語版（/ja/）」の欄があり、プレビューで日本語版の表示も確認できます。
-- 日本語の文字は Zen Maru Gothic（英字は従来どおり Lato など）。ビルド時にサイトで使っている文字だけを集めた
+- 日本語の文字は Zen Kaku Gothic New（英字は従来どおり Lato など）。ビルド時にサイトで使っている文字だけを集めた
   woff2（2 ウェイトで約 190 KB）を `_site/assets/fonts/` に作るため、`fonttools` と `brotli` が必要です（`requirements.txt` に含めています）。
 
 ## 図版・写真の差し替え
@@ -164,5 +165,5 @@ python scripts/make_comparisons.py --channel chrome   # review/compare/ に左�
 
 ## ライセンス表記
 
-- フォント: Lato / Roboto / Open Sans / Zen Maru Gothic（SIL Open Font License 1.1、`assets/fonts/LICENSE-*.txt`）
+- フォント: Lato / Roboto / Open Sans / Zen Kaku Gothic New（SIL Open Font License 1.1、`assets/fonts/LICENSE-*.txt`）
 - アイコン: Material Icons（Apache License 2.0）、Font Awesome Free brands（CC BY 4.0）

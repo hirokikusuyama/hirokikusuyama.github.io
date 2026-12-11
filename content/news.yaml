@@ -2,6 +2,7 @@
 # text の中のリンクは [表示文字](URL)。ja: text は日本語版（/ja/）の文（省略すると英語のまま）。
 initial_count: 7
 items:
+  - {date: 2026-12-03, text: 'Poster presentation (co-author) at [SIGGRAPH Asia 2026](https://asia.siggraph.org/2026/)', ja: {text: '[SIGGRAPH Asia 2026](https://asia.siggraph.org/2026/) にてポスター発表（共著）を行いました'}}
   - date: 2026-04-01
     text: "Joined the [Stanford Computational Imaging Lab](https://www.computationalimaging.org/) as a visiting student researcher!"
     ja: {text: "[Stanford Computational Imaging Lab](https://www.computationalimaging.org/) に訪問学生研究員として参加しました！"}

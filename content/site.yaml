@@ -153,7 +153,7 @@ ja:
     - {label: 業績}
     - {label: CV（英語）}
   home_affiliations:
-    - "**博士後期課程** @大阪大学"
+    - "**博士後期課程** @大阪大学 岩井研究室"
     - "　ヒューマンウェアイノベーション博士課程プログラム"
     - "**日本学術振興会 特別研究員 (DC1)**"
     - "**JST ACT-X 研究者**"
@@ -184,13 +184,13 @@ ja:
     - 微分可能レンダリング / レイトレーシング
     - 生成AI
   hobbies:
-    - "ジャズ（主にアルト／テナーサックスとピアノを演奏）"
+    - "ジャズサックス・ピアノ"
     - "野球観戦"
   page_titles:
-    home: "ホーム - 楠山弘基 / HIROKI KUSUYAMA"
-    profile: "プロフィール - 楠山弘基 / HIROKI KUSUYAMA"
-    projects: "プロジェクト - 楠山弘基 / HIROKI KUSUYAMA"
-    publications: "業績 - 楠山弘基 / HIROKI KUSUYAMA"
+    home: "Home - 楠山弘基 / HIROKI KUSUYAMA"
+    profile: "Profile - 楠山弘基 / HIROKI KUSUYAMA"
+    projects: "Project - 楠山弘基 / HIROKI KUSUYAMA"
+    publications: "Publication - 楠山弘基 / HIROKI KUSUYAMA"
   labels:
     skip: 本文へスキップ
     main_nav: メインメニュー

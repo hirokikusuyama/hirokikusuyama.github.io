@@ -180,11 +180,12 @@ def projects(data, base):
 
 
 # --------------------------------------------------------------------------
-# 日本語フォント（Zen Maru Gothic）: ページで使う文字だけに絞った woff2 を作る
+# 日本語フォント（Zen Kaku Gothic New）: ページで使う文字だけに絞った woff2 を作る
+# フォントを替えるときは、ここと assets/css/site.css の @font-face・--lato などを書き換えます
 # --------------------------------------------------------------------------
-JA_FONTS = [  # (元のファイル, 出力名, weight)
-    ("zen-maru-gothic/ZenMaruGothic-Regular.ttf", "zen-maru-gothic-400.woff2", 400),
-    ("zen-maru-gothic/ZenMaruGothic-Bold.ttf", "zen-maru-gothic-700.woff2", 700),
+JA_FONTS = [  # (fonts/ 内の元ファイル, 出力名, weight)
+    ("zen-kaku-gothic-new/ZenKakuGothicNew-Regular.ttf", "zen-kaku-gothic-new-400.woff2", 400),
+    ("zen-kaku-gothic-new/ZenKakuGothicNew-Bold.ttf", "zen-kaku-gothic-new-700.woff2", 700),
 ]
 
 

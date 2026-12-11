@@ -14,9 +14,9 @@
 @font-face { font-family: "Roboto"; font-style: normal; font-weight: 700; font-display: swap; src: url("../fonts/roboto-latin-700-normal.woff2") format("woff2"); }
 @font-face { font-family: "Roboto"; font-style: italic; font-weight: 700; font-display: swap; src: url("../fonts/roboto-latin-700-italic.woff2") format("woff2"); }
 @font-face { font-family: "Open Sans"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/open-sans-latin-400-normal.woff2") format("woff2"); }
-/* 日本語: Zen Maru Gothic（SIL OFL 1.1）。ビルド時にサイトで使う文字だけに絞った woff2 を作ります */
-@font-face { font-family: "Zen Maru Gothic"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/zen-maru-gothic-400.woff2") format("woff2"); }
-@font-face { font-family: "Zen Maru Gothic"; font-style: normal; font-weight: 700; font-display: swap; src: url("../fonts/zen-maru-gothic-700.woff2") format("woff2"); }
+/* 日本語: Zen Kaku Gothic New（SIL OFL 1.1）。ビルド時にサイトで使う文字だけに絞った woff2 を作ります */
+@font-face { font-family: "Zen Kaku Gothic New"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/zen-kaku-gothic-new-400.woff2") format("woff2"); }
+@font-face { font-family: "Zen Kaku Gothic New"; font-style: normal; font-weight: 700; font-display: swap; src: url("../fonts/zen-kaku-gothic-new-700.woff2") format("woff2"); }
 
 :root {
   --navy: #2d3651;
@@ -25,10 +25,10 @@
   --heading: #111;
   --link: #007cff;
   --header-h: 70px;
-  /* 英字は Lato / Roboto / Open Sans、日本語は Zen Maru Gothic */
-  --lato: "Lato", "Zen Maru Gothic", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif;
-  --roboto: "Roboto", "Zen Maru Gothic", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif;
-  --opensans: "Open Sans", "Zen Maru Gothic", "Hiragino Sans", "Noto Sans JP", sans-serif;
+  /* 英字は Lato / Roboto / Open Sans、日本語は Zen Kaku Gothic New */
+  --lato: "Lato", "Zen Kaku Gothic New", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif;
+  --roboto: "Roboto", "Zen Kaku Gothic New", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif;
+  --opensans: "Open Sans", "Zen Kaku Gothic New", "Hiragino Sans", "Noto Sans JP", sans-serif;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -370,8 +370,8 @@ body.theme-dark { background: #000; color: #fff; }
   .project-meta p, .project-desc { font-size: 10px; }
 }
 
-/* ---------- 日本語版: 和文は行間を少し広げ、小書きのかなを行頭に置かない ---------- */
-.lang-ja { line-break: strict; }
+/* ---------- 日本語版: 和文は行間を少し広げ、小書きのかなを行頭に置かず、語の途中で折り返さない（auto-phrase 対応ブラウザ） ---------- */
+.lang-ja { line-break: strict; word-break: auto-phrase; }
 .lang-ja .intro-text { line-height: 1.75; }
 .lang-ja .news-text { line-height: 1.5; }
 .lang-ja .project-desc { line-height: 1.7; }
