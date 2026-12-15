@@ -84,6 +84,14 @@ images:
   photos: {src: img/profile/photos.jpg, w: 2400, h: 770, alt: "Photos"}
   favicon: img/favicon.png
 
+# アクセス解析（Umami Cloud）。website_id を空にすると計測コードを入れません。
+# domains に書いたドメインで開いたときだけ数えます（手元の確認・管理画面の閲覧は数えない）。
+analytics:
+  provider: umami
+  script: https://cloud.umami.is/script.js
+  website_id: c0f79273-62bd-46f3-8598-a2e61e511af1
+  domains: hirokikusuyama.github.io
+
 page_titles:
   home: "HOME - HIROKI KUSUYAMA / 楠山弘基"
   profile: "PROFILE - HIROKI KUSUYAMA / 楠山弘基"

@@ -113,6 +113,12 @@ python scripts/build_cv.py         # CV の Publications にも反映（PDF は 
 - 日本語の文字は Zen Kaku Gothic New（英字は従来どおり Lato など）。ビルド時にサイトで使っている文字だけを集めた
   woff2（2 ウェイトで約 190 KB）を `_site/assets/fonts/` に作るため、`fonttools` と `brotli` が必要です（`requirements.txt` に含めています）。
 
+## アクセス解析（Umami Cloud）
+
+- `content/site.yaml` の `analytics:` に Umami の Website ID を書くと、全ページ（英語版・日本語版・404）に計測コードが入ります。`website_id` を空にすると入りません。
+- `domains: hirokikusuyama.github.io` により、公開サイトで開いたときだけ数えます（手元のプレビューや管理画面の閲覧は数えません）。独自ドメインに移ったら、ここをそのドメインに変えてください。
+- 日別の閲覧数・人気ページ・流入元は Umami の Overview、ページ遷移は Reports → Journey で見られます。
+
 ## 図版・写真の差し替え
 
 `assets/img/SOURCES.yaml` が「使用箇所 ↔ 元ファイル ↔ サイト内パス」の対応表です。

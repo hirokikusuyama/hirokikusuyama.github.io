@@ -22,6 +22,10 @@
 <link rel="apple-touch-icon" href="{{ base }}assets/{{ site.images.favicon }}">
 <link rel="stylesheet" href="{{ base }}assets/css/site.css">
 <script defer src="{{ base }}assets/js/site.js"></script>
+{% set an = site.get("analytics") or {} %}
+{% if an.get("provider") == "umami" and an.get("website_id") %}
+<script defer src="{{ an.script }}" data-website-id="{{ an.website_id }}"{% if an.get("domains") %} data-domains="{{ an.domains }}"{% endif %}></script>
+{% endif %}
 </head>
 <body class="page-{{ page }} lang-{{ lang }}{% block bodyclass %}{% endblock %}">
 <a class="skip" href="#content">{{ ui.skip }}</a>
