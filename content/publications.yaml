@@ -127,6 +127,17 @@ international:   # International Conference
       award: Best Student Demo in Show Award
 
 domestic:   # Domestic Conference
+  - id: nakashima2026-opj
+    date: 2026-12
+    authors: [中島功陽, Shiva Shinaei, 楠山弘基, 岩井大輔, 中村友哉]
+    title: フレネルレンズレスカメラを用いたホログラフィックストリーミング
+    venue: 日本光学会年次学術講演会
+    cv:
+      title: Holographic Streaming Using a Fresnel Lensless Camera
+      authors: [Koyo Nakashima, Shiva Shinaei, Hiroki Kusuyama, Daisuke Iwai, Tomoya Nakamura]
+      venue: Optics & Photonics Japan 2026
+      note: '[Oral, Non-Referred]'
+
   - id: nakashima2026-sci
     date: 2026-05
     authors: [中島功陽, Shiva Sinaei, 楠山弘基, 岩井大輔, 中村友哉]
